@@ -1,0 +1,838 @@
+{
+  "3": {
+    "title": "Note finder",
+    "kind": "OvertoneRake",
+    "labels": [
+      "Threshold",
+      "Voices",
+      "Gate",
+      "Transpose"
+    ],
+    "knobs": [
+      0.32,
+      0.36,
+      0.75,
+      0.5
+    ],
+    "role": "midi",
+    "note": 60,
+    "notes": "Stereo harmonic tracking drives note onsets, releases, velocity, bends and expression with scale, clock and sustain controls. The drawn mask shapes the audio monitor. The detector uses spectral analysis and runs without neural weights."
+  },
+  "8": {
+    "title": "Splice deck",
+    "kind": "Slices",
+    "labels": [
+      "Offset",
+      "Speed",
+      "Gate",
+      "Reverse"
+    ],
+    "knobs": [
+      0.0,
+      0.5,
+      0.85,
+      0.15
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "A stereo clip supplies eight mapped slices with pitch, gated playback and reverse blending on alternating slots, without the original multi-instrument browser or modulation matrix. Imports SFZ, SoundFont, Audio."
+  },
+  "24": {
+    "title": "Layer bank",
+    "kind": "VelocityZones",
+    "labels": [
+      "Velocity",
+      "Tune",
+      "Stack",
+      "Decay"
+    ],
+    "knobs": [
+      0.66,
+      0.5,
+      0.47,
+      0.61
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "Three playable keyboard regions support overlapping velocity layers within one stereo sample, without Kontakt or UVI library parsing. Imports SFZ, SoundFont, Audio."
+  },
+  "25": {
+    "title": "Turning point",
+    "kind": "LoopSeam",
+    "labels": [
+      "Tune",
+      "Drift",
+      "Attack",
+      "Release"
+    ],
+    "knobs": [
+      0.5,
+      0.14,
+      0.1,
+      0.23
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "Polyphonic playback follows loop boundaries, crossfade, ping-pong mode, drift, attack and key release on a single stereo source, without the upstream sample browser. Imports SFZ, SoundFont, Audio."
+  },
+  "43": {
+    "title": "Control surface",
+    "kind": "MacroRanges",
+    "labels": [
+      "Range",
+      "Register",
+      "Gate",
+      "Dynamics"
+    ],
+    "knobs": [
+      0.47,
+      0.35,
+      0.57,
+      0.61
+    ],
+    "role": "midi",
+    "note": 60,
+    "notes": "Eight MIDI steps follow five linked macro outputs with slew and a stereo audition bus, without hardware-specific SysEx panels."
+  },
+  "47": {
+    "title": "Zone player",
+    "kind": "VelocityZones",
+    "labels": [
+      "Velocity",
+      "Start",
+      "Tune",
+      "Decay"
+    ],
+    "knobs": [
+      0.72,
+      0.1,
+      0.5,
+      0.66
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "The key and velocity editor plays zones cut from a clip. Loaded SFZ instruments support relative samples, keyswitches, round robin, crossfades, loops, choke groups, envelopes and filters. Unsupported opcodes are listed in the sampler report. Imports SFZ, SoundFont, Audio."
+  },
+  "48": {
+    "title": "Unison bridge",
+    "kind": "MacroRanges",
+    "labels": [
+      "Unison",
+      "Detune",
+      "Cutoff",
+      "Resonance"
+    ],
+    "knobs": [
+      0.55,
+      0.33,
+      0.52,
+      0.4
+    ],
+    "role": "synth",
+    "note": 48,
+    "notes": "A native MIDI instrument supplies up to seven detuned saws per voice, a resonant filter and a stereo macro bus, without a Virus TI driver, hardware integration or firmware."
+  },
+  "53": {
+    "title": "Signal raster",
+    "kind": "CurveBrush",
+    "labels": [
+      "Fold",
+      "Scan",
+      "Palette",
+      "Contrast"
+    ],
+    "knobs": [
+      0.28,
+      0.22,
+      0.47,
+      0.42
+    ],
+    "role": "analyzer",
+    "note": 60,
+    "notes": "A drawn scan curve folds stereo input with palette and contrast controls and reports its dominant frequency, without a GLSL compiler or shader runtime."
+  },
+  "60": {
+    "title": "Chord steps",
+    "kind": "Conditions",
+    "labels": [
+      "Voicing",
+      "Length",
+      "Swing",
+      "Pass"
+    ],
+    "knobs": [
+      0.32,
+      0.65,
+      0.2,
+      0.0
+    ],
+    "role": "midi",
+    "note": 48,
+    "notes": "A 16-step conditional sequencer emits three-note voicings with swing, gate and four pass variations, without the upstream song arranger."
+  },
+  "65": {
+    "title": "Note lanes",
+    "kind": "Ratchets",
+    "labels": [
+      "Lane",
+      "Span",
+      "Length",
+      "Accent"
+    ],
+    "knobs": [
+      0.28,
+      0.45,
+      0.53,
+      0.66
+    ],
+    "role": "midi",
+    "note": 60,
+    "notes": "Eight editable ratchet lanes play accented MIDI events with stereo monitoring, without a scrolling rhythm-game display."
+  },
+  "66": {
+    "title": "Stem balance",
+    "kind": "StemEq",
+    "labels": [
+      "Bass",
+      "Voice",
+      "Hits",
+      "Air"
+    ],
+    "knobs": [
+      0.58,
+      0.8,
+      0.37,
+      0.46
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "Frequency and attack masks remix four groups with adjustable shelves and a residual monitor in real time, without a trained stem separator or separate stem output buses."
+  },
+  "70": {
+    "title": "Ratio lattice",
+    "kind": "Remap",
+    "labels": [
+      "Divisions",
+      "Span",
+      "Blend",
+      "Stretch"
+    ],
+    "knobs": [
+      0.5,
+      0.48,
+      0.68,
+      0.41
+    ],
+    "role": "midi",
+    "note": 48,
+    "notes": "Tuning tables with silent keys override incoming note pitch. The remap curve remains available without a table. Selectable MPE zones, bend span and optional receiver setup complement per-note pitch, without an MTS-ESP server or bundled Wilson tunings. Imports Scala."
+  },
+  "73": {
+    "title": "Split keyboard",
+    "kind": "Mpe",
+    "labels": [
+      "Divisions",
+      "Span",
+      "Pressure",
+      "Glide"
+    ],
+    "knobs": [
+      0.28,
+      0.45,
+      0.68,
+      0.21
+    ],
+    "role": "midi",
+    "note": 60,
+    "notes": "A tuning table or the panel's microtonal division map drives independently bent stereo voices with pressure and slide. MPE zone, channel exclusions and bend range are selectable. The original computer keyboard layout is absent. Imports Scala."
+  },
+  "74": {
+    "title": "Circuit kit",
+    "kind": "StepRings",
+    "labels": [
+      "Pitch",
+      "Decay",
+      "Metal",
+      "Drive"
+    ],
+    "knobs": [
+      0.47,
+      0.48,
+      0.51,
+      0.29
+    ],
+    "role": "midi",
+    "note": 36,
+    "notes": "Three step rings play synthesized 808 kick, snare and metal voices. MIDI also selects alternate drums, open hat and cymbals. The other machines, ROMs, kits and firmware are excluded."
+  },
+  "75": {
+    "title": "Pulse shutter",
+    "kind": "FxSequence",
+    "labels": [
+      "Stutter",
+      "Ring",
+      "Cut",
+      "Blend"
+    ],
+    "knobs": [
+      0.54,
+      0.38,
+      0.62,
+      0.82
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "An editable four-lane effects grid controls repeats, ducking, quantization and ring modulation, covering selected functions of the larger plug-in collection."
+  },
+  "76": {
+    "title": "Noise print",
+    "kind": "SpectralLimits",
+    "labels": [
+      "Floor",
+      "Strength",
+      "Hold",
+      "Detail"
+    ],
+    "knobs": [
+      0.27,
+      0.72,
+      0.39,
+      0.44
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "A stereo spectral gain controller follows a noise floor and protects local detail, without the DeepFilterNet model or neural weights."
+  },
+  "81": {
+    "title": "Rank sampler",
+    "kind": "LoopSeam",
+    "labels": [
+      "Tune",
+      "Upper",
+      "Body",
+      "Damp"
+    ],
+    "knobs": [
+      0.5,
+      0.21,
+      0.56,
+      0.32
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "Use a stereo loop with two octave layers, a multi-zone SFZ instrument or a SoundFont 2 preset. The native player omits SF3 compression and FluidSynth effects. Imports SFZ, SoundFont, Audio."
+  },
+  "82": {
+    "title": "Bin furnace",
+    "kind": "SpectralLimits",
+    "labels": [
+      "Blur",
+      "Freeze",
+      "Smear",
+      "Pump"
+    ],
+    "knobs": [
+      0.45,
+      0.28,
+      0.4,
+      0.62
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "A fixed spectral chain combines local blur, strongest-frame freeze, temporal smoothing and peak contrast with a drawable limit, without arbitrary module routing."
+  },
+  "83": {
+    "title": "Strike layers",
+    "kind": "VelocityZones",
+    "labels": [
+      "Velocity",
+      "Pitch",
+      "Humanize",
+      "Decay"
+    ],
+    "knobs": [
+      0.72,
+      0.5,
+      0.25,
+      0.54
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "A stereo drum sample spans velocity and key layers with variable pitch and attack offsets, without DrumGizmo kit XML import. Imports SFZ, SoundFont, Audio."
+  },
+  "84": {
+    "title": "Chain response",
+    "kind": "Conditions",
+    "labels": [
+      "Memory",
+      "Range",
+      "Seed",
+      "Gate"
+    ],
+    "knobs": [
+      0.58,
+      0.52,
+      0.36,
+      0.63
+    ],
+    "role": "midi",
+    "note": 57,
+    "notes": "Incoming performances train bounded chord, polyphony, velocity, duration and onset-interval models. Memory, quantisation, context and probability shape the response. Model files and the complete behaviour library are outside this port."
+  },
+  "88": {
+    "title": "Cloud window",
+    "kind": "Grains",
+    "labels": [
+      "Tune",
+      "Drift",
+      "Width",
+      "Shape"
+    ],
+    "knobs": [
+      0.5,
+      0.3,
+      0.43,
+      0.57
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "A stereo granular voice schedules up to forty overlapping grains from a clip with keyboard pitch and velocity gating, without the original stream and cloud engine collection. Imports SFZ, Audio."
+  },
+  "89": {
+    "title": "Time lattice",
+    "kind": "Warp",
+    "labels": [
+      "Scan",
+      "Split",
+      "Reverse",
+      "Scatter"
+    ],
+    "knobs": [
+      0.5,
+      0.33,
+      0.21,
+      0.24
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "A rolling stereo buffer follows warp pins, alternate speeds, reverse blend and scatter, covering time manipulation from a larger CDP collection."
+  },
+  "90": {
+    "title": "Frequency probe",
+    "kind": "GroupEq",
+    "labels": [
+      "Low",
+      "High",
+      "Smooth",
+      "Focus"
+    ],
+    "knobs": [
+      0.03,
+      0.86,
+      0.26,
+      0.43
+    ],
+    "role": "analyzer",
+    "note": 60,
+    "notes": "A calibrated 4096-point Blackman–Harris transform measures independent stereo channels in 320 logarithmic bands, with weighted peaks and attack/release smoothing. The monitor retains editable EQ and selected-band audition. There is no upstream GPU renderer."
+  },
+  "92": {
+    "title": "Kit translator",
+    "kind": "Remap",
+    "labels": [
+      "From",
+      "To",
+      "Spread",
+      "Strength"
+    ],
+    "knobs": [
+      0.19,
+      0.46,
+      0.46,
+      0.75
+    ],
+    "role": "midi",
+    "note": 36,
+    "notes": "Ten selectable drum maps convert notes through General MIDI with channel filtering and latched releases. The remap curve, Spread and Strength shape the stereo monitor independently of MIDI velocity."
+  },
+  "97": {
+    "title": "Scatter drums",
+    "kind": "Conditions",
+    "labels": [
+      "Density",
+      "Ghost",
+      "Swing",
+      "Seed"
+    ],
+    "knobs": [
+      0.77,
+      0.44,
+      0.2,
+      0.27
+    ],
+    "role": "midi",
+    "note": 36,
+    "notes": "Three tracks use per-track probabilities, note assignments, microtiming, humanisation, omission weighting, triplets and drum-channel output. Atlas keeps its own deterministic pattern generator and omits the style library."
+  },
+  "98": {
+    "title": "Field trace",
+    "kind": "Orbit",
+    "labels": [
+      "Spread",
+      "Range",
+      "Doppler",
+      "Air"
+    ],
+    "knobs": [
+      0.53,
+      0.48,
+      0.24,
+      0.45
+    ],
+    "role": "analyzer",
+    "note": 60,
+    "notes": "An amplitude or time follower moves live stereo sound along an editable orbit using pan, distance filtering and Doppler delay, without a Three.js scene."
+  },
+  "100": {
+    "title": "Glass remover",
+    "kind": "SpectralLimits",
+    "labels": [
+      "Start",
+      "Depth",
+      "Width",
+      "Smooth"
+    ],
+    "knobs": [
+      0.36,
+      0.8,
+      0.4,
+      0.49
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "A log-magnitude median, band-local flatness, excess density and edge taper control inpainting alongside the drawn ridge suppressor. Atlas processes independent channels and omits the full mastering and reconstruction pipeline."
+  },
+  "110": {
+    "title": "Prism hold",
+    "kind": "OvertoneRake",
+    "labels": [
+      "Position",
+      "Tune",
+      "Spread",
+      "Motion"
+    ],
+    "knobs": [
+      0.22,
+      0.5,
+      0.31,
+      0.3
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "An overtone mask selects up to sixteen partials from a stereo snapshot for eight independently pitched voices with spread and motion, using additive resynthesis in place of phase-vocoder playback. Imports SFZ, Audio."
+  },
+  "112": {
+    "title": "Painted filter",
+    "kind": "SketchEq",
+    "labels": [
+      "Root",
+      "Width",
+      "Wow",
+      "Depth"
+    ],
+    "knobs": [
+      0.5,
+      0.52,
+      0.27,
+      0.65
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "A sketched stereo spectral response follows the panel root and feeds a modulated delay for wow, without the complete upstream instrument and tuning collection."
+  },
+  "113": {
+    "title": "Three residues",
+    "kind": "StemEq",
+    "labels": [
+      "Harmonic",
+      "Percussive",
+      "Residue",
+      "Contrast"
+    ],
+    "knobs": [
+      0.71,
+      0.42,
+      0.32,
+      0.57
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "Causal 16-frame and 21-bin medians feed harmonic, percussive and residual masks on each side. Contrast adjusts the residual threshold. One stereo bus carries the remix."
+  },
+  "114": {
+    "title": "Band inspector",
+    "kind": "SpectralLimits",
+    "labels": [
+      "Low",
+      "High",
+      "Contrast",
+      "Monitor"
+    ],
+    "knobs": [
+      0.37,
+      0.78,
+      0.53,
+      0.65
+    ],
+    "role": "analyzer",
+    "note": 60,
+    "notes": "The monitor now includes 320 live logarithmic spectrum bands, a filtered audition and peak readout. File metadata and watermark handling remain outside the audio engine."
+  },
+  "115": {
+    "title": "Patch mutator",
+    "kind": "Variations",
+    "labels": [
+      "Fold",
+      "Delay",
+      "Feedback",
+      "Color"
+    ],
+    "knobs": [
+      0.35,
+      0.26,
+      0.32,
+      0.58
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "A variation tree recalls and blends parameters for native stereo waveshaping, filtering and feedback delay, without runtime generation or execution of code."
+  },
+  "120": {
+    "title": "Tracker machine",
+    "kind": "Ratchets",
+    "labels": [
+      "Transpose",
+      "Pulse",
+      "Crunch",
+      "Slide"
+    ],
+    "knobs": [
+      0.5,
+      0.38,
+      0.32,
+      0.43
+    ],
+    "role": "midi",
+    "note": 48,
+    "notes": "A native tracker-style pulse voice follows step gates, glide, pulse width and bit depth and sends MIDI notes, without loading external Buzz machines."
+  },
+  "125": {
+    "title": "Buffer chain",
+    "kind": "FxSequence",
+    "labels": [
+      "Repeat",
+      "Reverse",
+      "Brake",
+      "Wear"
+    ],
+    "knobs": [
+      0.56,
+      0.84,
+      0.65,
+      0.33
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "Sixteen editable MIDI pads drive the original press-ordered repeat, reverse, stop, gate, granular pitch, filter, lo-fi and vinyl processors, with up to six active stages and a four-lane sequence. Original kit files and key-learning UI are absent."
+  },
+  "126": {
+    "title": "Treadle roll",
+    "kind": "Ratchets",
+    "labels": [
+      "Pedal",
+      "Brake",
+      "Speed",
+      "Width"
+    ],
+    "knobs": [
+      0.78,
+      0.36,
+      0.5,
+      0.65
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "A stereo capture pedal supports eleven beat divisions, hold and latch, cubic repeat playback with bend, fade and roll, plus the existing ratchet lane. The host grid is four beats per bar."
+  },
+  "138": {
+    "title": "Eight pads",
+    "kind": "Slices",
+    "labels": [
+      "Bank",
+      "Tune",
+      "Choke",
+      "Velocity"
+    ],
+    "knobs": [
+      0.0,
+      0.5,
+      0.58,
+      0.68
+    ],
+    "role": "sample",
+    "note": 60,
+    "notes": "Eight pads play slices from one clip. SFZ kits give each pad separate files with velocity layers, round robin, choke groups and bank shifting. Proprietary kit formats are absent. Imports SFZ, SoundFont, Audio."
+  },
+  "139": {
+    "title": "Hybrid kit",
+    "kind": "StepRings",
+    "labels": [
+      "Pitch",
+      "FM",
+      "Noise",
+      "Wave"
+    ],
+    "knobs": [
+      0.52,
+      0.38,
+      0.43,
+      0.47
+    ],
+    "role": "midi",
+    "note": 36,
+    "notes": "The four-operator 0x808 engine includes all eight routings and fifteen FM presets. Three rings control the drum mix, with a separate direct FM mode. The additional synth, sample and song engines are absent."
+  },
+  "141": {
+    "title": "Grain return",
+    "kind": "Grains",
+    "labels": [
+      "Pitch",
+      "Feedback",
+      "Damping",
+      "Comb"
+    ],
+    "knobs": [
+      0.5,
+      0.56,
+      0.46,
+      0.41
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "Two independent resonators process live grains with modal filters, excitation, oscillator, memory freeze and a MIDI-editable routing matrix. The Atlas host uses a stereo insert and omits the original desktop patch browser."
+  },
+  "144": {
+    "title": "Orbit generator",
+    "kind": "StepRings",
+    "labels": [
+      "Pulses",
+      "Chaos",
+      "Span",
+      "Seed"
+    ],
+    "knobs": [
+      0.55,
+      0.36,
+      0.48,
+      0.25
+    ],
+    "role": "midi",
+    "note": 48,
+    "notes": "Three rings feed a selectable chaotic, four-grammar L-system, 32-cell automaton, untrained Markov walk, random walk or Euclidean generator. The full workstation, trained-transition editor and probability collection are absent."
+  },
+  "146": {
+    "title": "Bend expander",
+    "kind": "Mpe",
+    "labels": [
+      "Tuning",
+      "Stretch",
+      "Bend",
+      "Velocity"
+    ],
+    "knobs": [
+      0.5,
+      0.5,
+      0.44,
+      0.69
+    ],
+    "role": "midi",
+    "note": 60,
+    "notes": "Custom tuning tables, configurable bipolar pitch-bend range, MPE zone and channel masks, with optional RPN sensitivity setup, drive member-channel bends, pressure and slide. The full Everytone tuning editor and TUN importer are absent. Imports Scala."
+  },
+  "147": {
+    "title": "Cross clock",
+    "kind": "StepRings",
+    "labels": [
+      "Cycles",
+      "Offset",
+      "Length",
+      "Accent"
+    ],
+    "knobs": [
+      0.27,
+      0.23,
+      0.36,
+      0.7
+    ],
+    "role": "midi",
+    "note": 60,
+    "notes": "The clock runs a three-ring performance view or sixteen programmable independent rhythms with individual note, level, enable and beat divisor. It also emits 24 PPQN clock bytes on compatible transports. LDCT files are unsupported."
+  },
+  "148": {
+    "title": "Acid grid",
+    "kind": "Conditions",
+    "labels": [
+      "Seed",
+      "Octaves",
+      "Slide",
+      "Accent"
+    ],
+    "knobs": [
+      0.42,
+      0.35,
+      0.38,
+      0.68
+    ],
+    "role": "midi",
+    "note": 36,
+    "notes": "The native Picadura sequencer supports 64 steps, 16 scales, per-step timing, locks, mutations, accent, overlapping slides, and MIDI or audio learning. Atlas uses four condition rows and MIDI editing in place of the original editor and bank format."
+  },
+  "149": {
+    "title": "Pedal chords",
+    "kind": "Remap",
+    "labels": [
+      "Interval",
+      "Inversion",
+      "Strum",
+      "Gate"
+    ],
+    "knobs": [
+      0.56,
+      0.31,
+      0.27,
+      0.68
+    ],
+    "role": "midi",
+    "note": 48,
+    "notes": "Last-held-note priority, octave doubling, per-class transposition with twelve intervals, free or synced arpeggiation, channel routing and CC4 pedal operation are available. Original preset files are unsupported."
+  },
+  "150": {
+    "title": "Tempo bridge",
+    "kind": "Taps",
+    "labels": [
+      "Tempo",
+      "FX slot",
+      "Delay type",
+      "Return"
+    ],
+    "knobs": [
+      0.5,
+      0.0,
+      0.0,
+      0.46
+    ],
+    "role": "fx",
+    "note": 60,
+    "notes": "The stereo delay auditions tempo and feedback. The FX selector addresses the mixer slot. Save OSC writes a local packet. A manual Send action is available only with ATLAS_OSC_TARGET."
+  }
+}

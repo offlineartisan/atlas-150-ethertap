@@ -1,0 +1,1047 @@
+{
+  "4": {
+    "title": "Valve capture",
+    "kind": "Transfer",
+    "labels": [
+      "Preamp",
+      "Sag",
+      "Presence",
+      "Cabinet"
+    ],
+    "knobs": [
+      0.46,
+      0.55,
+      0.58,
+      0.52
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Envelope sag, the drawn transfer and cabinet process both inputs. Compatible local NAM models can run at their trained sample rate. Imports Impulse, NAM."
+  },
+  "5": {
+    "title": "Heated glass",
+    "kind": "Drive",
+    "labels": [
+      "Heat",
+      "Cathode",
+      "Air",
+      "Output"
+    ],
+    "knobs": [
+      0.49,
+      0.36,
+      0.44,
+      0.51
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Three drive bands feed a triode model with envelope bias and air. The model slot accepts compatible GuitarML WaveNet and RTNeural JSON. Imports GuitarML, Impulse."
+  },
+  "7": {
+    "title": "Desk and tape",
+    "kind": "Drive",
+    "labels": [
+      "Console",
+      "Flux",
+      "Smooth",
+      "Iron"
+    ],
+    "knobs": [
+      0.46,
+      0.34,
+      0.68,
+      0.45
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "One console, tape and transformer chain with adjustable crossovers represents the wider collection."
+  },
+  "13": {
+    "title": "Stack imprint",
+    "kind": "Transfer",
+    "labels": [
+      "Head",
+      "Scoop",
+      "Edge",
+      "Speaker"
+    ],
+    "knobs": [
+      0.48,
+      0.48,
+      0.37,
+      0.61
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "A shaped guitar head with scoop, presence and speaker filtering accepts optional compatible NAM and IR stages in Workbench. Imports Impulse, NAM."
+  },
+  "15": {
+    "title": "Gold boost",
+    "kind": "Transfer",
+    "labels": [
+      "Gain",
+      "Treble",
+      "Clean",
+      "Pedal out"
+    ],
+    "knobs": [
+      0.47,
+      0.4,
+      0.4,
+      0.5
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "The stereo Klon circuit uses wave digital filters, 2× diode clipping, feedforward paths, an active treble shelf and a DC blocker. Set Clean to 50% for the stock feedforward balance. The alternate GRU mode is absent."
+  },
+  "16": {
+    "title": "Contour bank",
+    "kind": "GroupEq",
+    "labels": [
+      "Bass",
+      "Presence",
+      "Air",
+      "Blend"
+    ],
+    "knobs": [
+      0.57,
+      0.48,
+      0.6,
+      0.86
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Serial parametric bells, group isolation and three broad tone bands run in stereo or separately on mid and side."
+  },
+  "17": {
+    "title": "Bin lottery",
+    "kind": "SpectralLimits",
+    "labels": [
+      "Scatter",
+      "Gate",
+      "Pull",
+      "Blend"
+    ],
+    "knobs": [
+      0.25,
+      0.46,
+      0.42,
+      0.7
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A 1024-point overlap-add processor scrambles bins and pulls peaks toward a MIDI root under editable spectral limits, covering one part of the suite."
+  },
+  "18": {
+    "title": "Echo branches",
+    "kind": "Taps",
+    "labels": [
+      "Branch",
+      "Ratio",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.48,
+      0.45,
+      0.61,
+      0.45
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Each scored left or right echo spawns two damped children in a bounded delay tree."
+  },
+  "21": {
+    "title": "Pedal imprint",
+    "kind": "Transfer",
+    "labels": [
+      "Grind",
+      "Symmetry",
+      "Tone",
+      "Body"
+    ],
+    "knobs": [
+      0.56,
+      0.36,
+      0.52,
+      0.62
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Choose the analytic pedal with drawn transfer or load a compatible conditioned WaveNet, RTNeural or recurrent JSON model. Grind can also drive the conditioning input. Imports GuitarML."
+  },
+  "27": {
+    "title": "Parallel heads",
+    "kind": "Drive",
+    "labels": [
+      "Head-A",
+      "Head-B",
+      "Balance",
+      "Tone"
+    ],
+    "knobs": [
+      0.36,
+      0.69,
+      0.44,
+      0.45
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Two blended head models follow the three-band drive stage, with optional local NAM and cabinet IR processing in Workbench. Imports Impulse, NAM."
+  },
+  "29": {
+    "title": "Vintage strip",
+    "kind": "Knee",
+    "labels": [
+      "Input",
+      "Speed",
+      "Colour",
+      "Blend"
+    ],
+    "knobs": [
+      0.61,
+      0.37,
+      0.51,
+      0.82
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "mda Dynamics now includes linked stereo compression, negative ratios, limiting, gating and parallel mix. CC20–29 set its ten parameters, CC30 isolates the native path and CC31 clears overrides. The GEDK knee/exciter blends in with Colour. Only the Dynamics member of the collection is covered."
+  },
+  "30": {
+    "title": "Clockwork chain",
+    "kind": "FxSequence",
+    "labels": [
+      "Throw",
+      "Gate",
+      "Repeat",
+      "Bits"
+    ],
+    "knobs": [
+      0.5,
+      0.4,
+      0.35,
+      0.71
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A transport-driven echo, gate, slice repeat and crusher chain represents the larger collection."
+  },
+  "33": {
+    "title": "Rasp stage",
+    "kind": "Transfer",
+    "labels": [
+      "Fuzz",
+      "Bite",
+      "Filter",
+      "Fold"
+    ],
+    "knobs": [
+      0.62,
+      0.28,
+      0.46,
+      0.39
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Fuzz and sinusoidal folding feed a user-drawn transfer curve and smoothing filter."
+  },
+  "34": {
+    "title": "Bass furnace",
+    "kind": "Drive",
+    "labels": [
+      "Gain",
+      "Tight",
+      "Growl",
+      "Speaker"
+    ],
+    "knobs": [
+      0.56,
+      0.33,
+      0.56,
+      0.64
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Rustortion’s multiband saturator has six compensated LR4 sections, independent envelopes and DC blockers on each side. CC20–27 set band drives, levels and crossover frequencies. CC28 isolates the stage and CC29 clears overrides. This covers a stage of the amp chain. Imports Impulse, NAM."
+  },
+  "36": {
+    "title": "Frost chamber",
+    "kind": "DecayLandscape",
+    "labels": [
+      "Hold",
+      "Pitch",
+      "Erode",
+      "Blend"
+    ],
+    "knobs": [
+      0.64,
+      0.55,
+      0.35,
+      0.62
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Two overlapping pitch heads feed a damped, three-band reverb with a long but finite decay. Imports Impulse."
+  },
+  "39": {
+    "title": "Decaying bits",
+    "kind": "Taps",
+    "labels": [
+      "Crush",
+      "Erosion",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.32,
+      0.5,
+      0.51,
+      0.5
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Scored left and right taps feed a quantized, sample-held feedback loop for progressive erosion."
+  },
+  "40": {
+    "title": "Air shelf",
+    "kind": "GroupEq",
+    "labels": [
+      "Low-boost",
+      "Mid-dip",
+      "Air",
+      "Blend"
+    ],
+    "knobs": [
+      0.53,
+      0.43,
+      0.46,
+      0.81
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A mastering curve combines broad bass and air boosts with a mid cut and editable stereo or mid-side bells, covering one EQ in the collection."
+  },
+  "41": {
+    "title": "Diffusion room",
+    "kind": "Reflections",
+    "labels": [
+      "Scale",
+      "Diffuse",
+      "Damping",
+      "Blend"
+    ],
+    "knobs": [
+      0.48,
+      0.33,
+      0.44,
+      0.52
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Panned image-source reflections feed a damped comb and allpass bank with a selected-wall audition mode. Imports Impulse."
+  },
+  "42": {
+    "title": "Mix bus",
+    "kind": "Knee",
+    "labels": [
+      "Input",
+      "Attack",
+      "Release",
+      "Ceiling"
+    ],
+    "knobs": [
+      0.57,
+      0.32,
+      0.4,
+      0.8
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A linked peak detector drives the editable compression knee and soft ceiling in one mix-bus chain."
+  },
+  "44": {
+    "title": "Pencil curve",
+    "kind": "SketchEq",
+    "labels": [
+      "Depth",
+      "Tilt",
+      "Shift",
+      "Blend"
+    ],
+    "knobs": [
+      0.57,
+      0.45,
+      0.5,
+      0.8
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Fitted bands implement the sketched contour with depth, tilt, frequency shift and dry blend, with locks affecting future edits."
+  },
+  "45": {
+    "title": "Tap blueprint",
+    "kind": "Taps",
+    "labels": [
+      "Span",
+      "Spread",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.45,
+      0.38,
+      0.36,
+      0.49
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Editable tap levels and timing are assigned to their own stereo channels with filtered feedback and adjustable skew."
+  },
+  "49": {
+    "title": "Vocal double",
+    "kind": "Drift",
+    "labels": [
+      "Pitch",
+      "Vowel",
+      "Breath",
+      "Blend"
+    ],
+    "knobs": [
+      0.61,
+      0.46,
+      0.22,
+      0.7
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Contour-driven pitch grains, moving formant filters and breath noise create a double without pretrained voice conversion."
+  },
+  "51": {
+    "title": "Forked filters",
+    "kind": "FilterRouting",
+    "labels": [
+      "Resonance",
+      "Feedback",
+      "Cutoff",
+      "Blend"
+    ],
+    "knobs": [
+      0.5,
+      0.42,
+      0.51,
+      0.79
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A resonant lowpass and feedback comb run in either order or in parallel before a bandpass."
+  },
+  "52": {
+    "title": "Phase ladder",
+    "kind": "CurveBrush",
+    "labels": [
+      "Rate",
+      "Sweep",
+      "Feedback",
+      "Blend"
+    ],
+    "knobs": [
+      0.34,
+      0.54,
+      0.39,
+      0.53
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A drawable waveform modulates six allpass stages with adjustable sweep and recirculation."
+  },
+  "54": {
+    "title": "Backwards swell",
+    "kind": "Reflections",
+    "labels": [
+      "Rise",
+      "Focus",
+      "Impact",
+      "Blend"
+    ],
+    "knobs": [
+      0.61,
+      0.45,
+      0.53,
+      0.63
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "A causal reverse beat feeds the drawn room with a tempo-following swell and forward attack accents. Imports Impulse."
+  },
+  "55": {
+    "title": "Spectrum wheel",
+    "kind": "SpectralLimits",
+    "labels": [
+      "Rotation",
+      "Pivot",
+      "Radius",
+      "Blend"
+    ],
+    "knobs": [
+      0.56,
+      0.32,
+      0.57,
+      0.75
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Windowed 1024-point spectra rotate around an adjustable pivot and radius under the editor's spectral limits."
+  },
+  "57": {
+    "title": "Broken transport",
+    "kind": "Warp",
+    "labels": [
+      "Speed",
+      "Hold",
+      "Bits",
+      "Wobble"
+    ],
+    "knobs": [
+      0.39,
+      0.57,
+      0.46,
+      0.34
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Warp pins remap a rolling four-beat buffer with hold, quantization and wobble, using live input until each requested slice exists."
+  },
+  "58": {
+    "title": "Warm edges",
+    "kind": "Drive",
+    "labels": [
+      "Density",
+      "Sparkle",
+      "Round",
+      "Blend"
+    ],
+    "knobs": [
+      0.47,
+      0.41,
+      0.51,
+      0.72
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Crispy’s Python study provides four tested combinations of odd/even shaping order and offset. CC20 sets order, CC21 offset, CC22 selects 1–16× interpolation, CC23 isolates the study. The published graph excludes the separately referenced stm_dsp engine, gain matching and production oversampler."
+  },
+  "61": {
+    "title": "Oxide echo",
+    "kind": "Taps",
+    "labels": [
+      "Drive",
+      "Wow",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.48,
+      0.35,
+      0.53,
+      0.47
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Native ffTapeDelay dry gain, two-second stereo write-before-read loop, feedback ramps and switching heads. Wow adds the editable tap bank in parallel. CC20/52 sets 0–2000 ms, CC21 recalls 200 ms and CC22 returns to the panel. Ramps use 64-frame windows and feedback memory is bounded."
+  },
+  "63": {
+    "title": "Vowel crusher",
+    "kind": "FilterRouting",
+    "labels": [
+      "Vowel",
+      "Throat",
+      "Grind",
+      "Bits"
+    ],
+    "knobs": [
+      0.52,
+      0.47,
+      0.46,
+      0.65
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Two formant filters follow the selectable comb routing and feed quantized distortion independently per channel."
+  },
+  "67": {
+    "title": "Ladder sweep",
+    "kind": "FilterRouting",
+    "labels": [
+      "Cutoff",
+      "Resonance",
+      "Heat",
+      "Blend"
+    ],
+    "knobs": [
+      0.48,
+      0.56,
+      0.53,
+      0.67
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "FaustFilters has six native designs and nine outputs. CC20 values 0–8 select Moog full/half, Korg LP/HP, diode and Oberheim reject/band/high/low. CC21 isolates the filter. GEDK comb routing, warmth and output controls remain. Cutoff and extreme states are bounded."
+  },
+  "68": {
+    "title": "Loose capstan",
+    "kind": "Taps",
+    "labels": [
+      "Flutter",
+      "Wow",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.37,
+      0.34,
+      0.48,
+      0.53
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Stereo wow and flutter modulate a saturated tap bank with a short filtered return."
+  },
+  "78": {
+    "title": "Twelve bit rack",
+    "kind": "Taps",
+    "labels": [
+      "Clock",
+      "Skew",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.65,
+      0.47,
+      0.41,
+      0.5
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "WetDelay 24 kHz stereo engine with six original times, 80 Hz and 9 kHz filtering, crosstalk and seeded triangular 12-bit dither. CC20/52 sets 100–2000 ms, CC21 taps twice and CC22 returns to Clock. Skew adds panel taps and Regen adds feedback. Fractional samples survive block boundaries."
+  },
+  "79": {
+    "title": "Singing echoes",
+    "kind": "Taps",
+    "labels": [
+      "Interval",
+      "Detune",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.67,
+      0.5,
+      0.44,
+      0.55
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Overlapping playback heads shift left and right echoes by reciprocal intervals with fine detuning, without automatic key detection."
+  },
+  "85": {
+    "title": "Step studio",
+    "kind": "FxSequence",
+    "labels": [
+      "Throw",
+      "Gate",
+      "Repeat",
+      "Bits"
+    ],
+    "knobs": [
+      0.43,
+      0.45,
+      0.48,
+      0.58
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A tempo-synchronized tape, gate, slice-repeat and companding strip represents the broader suites."
+  },
+  "86": {
+    "title": "Closing gate",
+    "kind": "CurveBrush",
+    "labels": [
+      "Rate",
+      "Threshold",
+      "Twist",
+      "Floor"
+    ],
+    "knobs": [
+      0.39,
+      0.36,
+      0.41,
+      0.17
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A drawable gate feeds a detuned grain tail as the level falls below the threshold."
+  },
+  "87": {
+    "title": "Quantized hall",
+    "kind": "DecayLandscape",
+    "labels": [
+      "Program",
+      "Size",
+      "Damping",
+      "Blend"
+    ],
+    "knobs": [
+      0.55,
+      0.46,
+      0.5,
+      0.48
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "WetReverb Room, Plate, Hall, Cathedral and Cosmos use the original reflection taps, 4–12 damped combs, four allpasses per side and 12-bit dither at 24 kHz. Centre Size and Damping for stock tuning. The landscape modifies the tails. Program edits preserve history and dither has a fixed seed. Imports Impulse."
+  },
+  "94": {
+    "title": "Hot stack",
+    "kind": "Transfer",
+    "labels": [
+      "Gain",
+      "Low",
+      "Mid",
+      "Air"
+    ],
+    "knobs": [
+      0.5,
+      0.54,
+      0.46,
+      0.49
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Cascaded saturation, bass weighting, a mid bell and air emphasis approximate a dual-channel head. Compatible JSON models or a stereo impulse can replace a stage. Imports GuitarML, Impulse."
+  },
+  "99": {
+    "title": "Sine bend",
+    "kind": "Transfer",
+    "labels": [
+      "Sync",
+      "Pull",
+      "Deform",
+      "Stages"
+    ],
+    "knobs": [
+      0.2,
+      0.5,
+      0.5,
+      0.0
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "All seven RCSiner algorithms and pre/post clipping are available over MIDI before the transfer editor, without the iPlug oversampling wrapper."
+  },
+  "111": {
+    "title": "Held syllable",
+    "kind": "Drift",
+    "labels": [
+      "Pitch",
+      "Formant",
+      "Freeze",
+      "Echo"
+    ],
+    "knobs": [
+      0.57,
+      0.51,
+      0.48,
+      0.39
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Contour-based pitch shifting feeds a latched 1024-bin spectrum, moving formant filters and a feedback echo."
+  },
+  "121": {
+    "title": "Early cloud",
+    "kind": "DecayLandscape",
+    "labels": [
+      "Room",
+      "Motion",
+      "Diffuse",
+      "Blend"
+    ],
+    "knobs": [
+      0.45,
+      0.46,
+      0.58,
+      0.56
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Borato 224 now runs its eight modulated delay lines, four input allpasses per side, six early taps and eight programs. CC20–26 override decay, predelay, bass, mid, treble, crossover and depth. CC27 recalls native defaults and CC28 restores the landscape. The original program-management UI is outside this port. Imports Impulse."
+  },
+  "122": {
+    "title": "Wire exchange",
+    "kind": "FxSequence",
+    "labels": [
+      "Codec",
+      "Clock",
+      "Dropouts",
+      "Blend"
+    ],
+    "knobs": [
+      0.28,
+      0.54,
+      0.25,
+      0.72
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "G.711 μ-law, A-law and optional Linux GSM 06.10 run through a variable clock and sequenced dropouts, falling back to A-law without libgsm."
+  },
+  "123": {
+    "title": "Band graft",
+    "kind": "Drive",
+    "labels": [
+      "Replace",
+      "Square",
+      "Tracking",
+      "Blend"
+    ],
+    "knobs": [
+      0.6,
+      0.34,
+      0.43,
+      0.69
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "WetReducer uses five stereo LR4 bands, mid-channel FFT pitch tracking, one to eight note voices per band and sine-to-polyBLEP-square resynthesis, with 8192 samples of lookahead. CC20–24 override band amounts, 25–29 solo, 30 voices, 31–36 edges, 37 bypasses the Atlas drive stage and 38 clears overrides. Extreme crossover edits are bounded."
+  },
+  "124": {
+    "title": "Decoder sputter",
+    "kind": "Transfer",
+    "labels": [
+      "Centre",
+      "Lock",
+      "Starve",
+      "Blend"
+    ],
+    "knobs": [
+      0.44,
+      0.46,
+      0.35,
+      0.57
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "567Terror has per-channel PLL and quadrature detection, rail starvation, capacitor switches, five dirt circuits and four output filters plus bypass. CC20–33 reach the pedal settings. The circuit has inherent idle bleed. Its Wtf567 kernel is covered, without the standalone firmware modulation system."
+  },
+  "127": {
+    "title": "Toothed metal",
+    "kind": "FilterRouting",
+    "labels": [
+      "Pitch",
+      "Alloy",
+      "Ring",
+      "Blend"
+    ],
+    "knobs": [
+      0.36,
+      0.52,
+      0.65,
+      0.6
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Five inharmonic resonators combine with the selectable lowpass and comb routing for metallic ringing."
+  },
+  "128": {
+    "title": "Sixteen ghosts",
+    "kind": "Taps",
+    "labels": [
+      "Jitter",
+      "Skip",
+      "Regen",
+      "Blend"
+    ],
+    "knobs": [
+      0.42,
+      0.31,
+      0.5,
+      0.55
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Scored echoes and two satellite taps use deterministic timing scatter and per-channel dropout gates."
+  },
+  "129": {
+    "title": "Blooming pitch",
+    "kind": "DecayLandscape",
+    "labels": [
+      "Interval",
+      "Throw",
+      "Blur",
+      "Blend"
+    ],
+    "knobs": [
+      0.63,
+      0.46,
+      0.61,
+      0.53
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Pitch-shifted grains and a variable throw delay feed a diffuse network with three frequency-dependent decay bands. Imports Impulse."
+  },
+  "130": {
+    "title": "Parallel chambers",
+    "kind": "Reflections",
+    "labels": [
+      "Topology",
+      "Decay",
+      "Diffuse",
+      "Blend"
+    ],
+    "knobs": [
+      0.3,
+      0.39,
+      0.57,
+      0.5
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Switch between a parallel comb room and the ported 6171 stereo allpass network, with editable early reflections added to both. Imports Impulse."
+  },
+  "131": {
+    "title": "Distant vault",
+    "kind": "DecayLandscape",
+    "labels": [
+      "Scale",
+      "Sustain",
+      "Motion",
+      "Blend"
+    ],
+    "knobs": [
+      0.61,
+      0.83,
+      0.55,
+      0.7
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Long, independently modulated comb paths and three shaped decay bands sustain the ambient tail throughout streaming. Imports Impulse."
+  },
+  "132": {
+    "title": "Pole and zero",
+    "kind": "GroupEq",
+    "labels": [
+      "Pole freq",
+      "Pole R",
+      "Zero freq",
+      "Zero R"
+    ],
+    "knobs": [
+      0.21,
+      0.47,
+      0.33,
+      0.64
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "ZePolA uses ten double-precision filter elements per channel, single or conjugate poles and zeros, radius inversion for zeros, gain and an overload mute. The panel controls the first pair. CC20–31 and 57–59 edit the cascade. Automatic filter design and the source Z-plane editor are not included."
+  },
+  "133": {
+    "title": "Sideband prism",
+    "kind": "CurveBrush",
+    "labels": [
+      "Shift",
+      "Range",
+      "Sweep",
+      "Blend"
+    ],
+    "knobs": [
+      0.64,
+      0.35,
+      0.33,
+      0.75
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "An IIR Hilbert pair and anti-alias filter translate both channels with a drawn shift trajectory and double-precision phase."
+  },
+  "134": {
+    "title": "Linear predictor",
+    "kind": "HarmonicEq",
+    "labels": [
+      "Order",
+      "Voicing",
+      "Shift",
+      "Breath"
+    ],
+    "knobs": [
+      0.62,
+      0.48,
+      0.54,
+      0.22
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Windowed LPC analysis and Levinson-Durbin recursion drive a warped synthesis filter with a MIDI-tuned internal carrier."
+  },
+  "135": {
+    "title": "Talking strings",
+    "kind": "HarmonicEq",
+    "labels": [
+      "Pickup",
+      "Decay",
+      "Formant",
+      "Blend"
+    ],
+    "knobs": [
+      0.4,
+      0.55,
+      0.51,
+      0.68
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "A filter-bank vocoder uses a plucked string or, via CC20, the right input as external carrier for the left modulator."
+  },
+  "136": {
+    "title": "Cross product",
+    "kind": "Sidechain",
+    "labels": [
+      "Carrier",
+      "Ratio",
+      "Clip",
+      "Blend"
+    ],
+    "knobs": [
+      0.44,
+      0.43,
+      0.38,
+      0.64
+    ],
+    "role": "fx",
+    "note": 57,
+    "notes": "Band-specific recovery shapes ring modulation with a synthesized key or, via CC20, the right input as key for the left program."
+  },
+  "137": {
+    "title": "Octave mist",
+    "kind": "DecayLandscape",
+    "labels": [
+      "Rise",
+      "Grain",
+      "Sustain",
+      "Blend"
+    ],
+    "knobs": [
+      0.67,
+      0.53,
+      0.69,
+      0.55
+    ],
+    "role": "ir",
+    "note": 57,
+    "notes": "Overlapping octave grains excite a stereo diffusion network with frequency-shaped decay. Imports Impulse."
+  }
+}

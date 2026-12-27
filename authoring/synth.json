@@ -1,0 +1,971 @@
+{
+  "1": {
+    "title": "Open glottis",
+    "kind": "Mpe",
+    "labels": [
+      "Vowel",
+      "Breath",
+      "Throat",
+      "Nasal"
+    ],
+    "knobs": [
+      0.36,
+      0.22,
+      0.43,
+      0.25
+    ],
+    "role": "synth",
+    "note": 52,
+    "notes": "Four voices drive the adapted Chimera oral and nasal waveguide with glottal pulses, breath and MIDI expression, without a 3D body or neural controller. Imports Scala."
+  },
+  "2": {
+    "title": "Vowel sweep",
+    "kind": "LinkedLanes",
+    "labels": [
+      "Mouth",
+      "Rasp",
+      "Air",
+      "Depth"
+    ],
+    "knobs": [
+      0.48,
+      0.19,
+      0.25,
+      0.41
+    ],
+    "role": "synth",
+    "note": 57,
+    "notes": "Four Chimera waveguides follow editable fold, breath and mouth contours, without text parsing or a body mesh. Imports Scala."
+  },
+  "6": {
+    "title": "Harmonic breath",
+    "kind": "Partials",
+    "labels": [
+      "Tilt",
+      "Hiss",
+      "Motion",
+      "Color"
+    ],
+    "knobs": [
+      0.43,
+      0.25,
+      0.47,
+      0.39
+    ],
+    "role": "synth",
+    "note": 57,
+    "notes": "Painted harmonic partials and filtered noise form a playable additive voice without Magenta model inference or a learned audio effect. Imports Scala."
+  },
+  "9": {
+    "title": "Stone chant",
+    "kind": "LoopEnvelope",
+    "labels": [
+      "Vowel",
+      "Flutter",
+      "Chest",
+      "Echo"
+    ],
+    "knobs": [
+      0.29,
+      0.38,
+      0.53,
+      0.3
+    ],
+    "role": "synth",
+    "note": 46,
+    "notes": "The vowel spline, pitched formant grains, breath and flutter use the upstream voice kernel. Atlas supplies polyphony, envelopes and a single echo tap. The original glide and delay controls are absent. Imports Scala."
+  },
+  "10": {
+    "title": "Brass registers",
+    "kind": "LinkedLanes",
+    "labels": [
+      "Ratio",
+      "Index",
+      "Feedback",
+      "Brass"
+    ],
+    "knobs": [
+      0.34,
+      0.48,
+      0.26,
+      0.55
+    ],
+    "role": "synth",
+    "note": 59,
+    "notes": "A 24-voice OPL engine plays WOPL and OPLI patches with two or four operators, percussion, expression and eight waveforms. It uses host-rate arithmetic. Cycle timing and OPN2 banks are outside this implementation. Imports OPL, DX7, Scala."
+  },
+  "11": {
+    "title": "Pocket bell",
+    "kind": "VelocityFan",
+    "labels": [
+      "Ratio",
+      "Strike",
+      "Glass",
+      "Return"
+    ],
+    "knobs": [
+      0.39,
+      0.59,
+      0.45,
+      0.31
+    ],
+    "role": "synth",
+    "note": 64,
+    "notes": "A feedback operator and two decaying phase-modulation stages create bell tones without loading FM-1 firmware or patches. Imports DX7, Scala."
+  },
+  "12": {
+    "title": "Morph bass",
+    "kind": "Scenes",
+    "labels": [
+      "Pulse",
+      "Saw",
+      "Sub",
+      "Glide"
+    ],
+    "knobs": [
+      0.54,
+      0.56,
+      0.44,
+      0.36
+    ],
+    "role": "synth",
+    "note": 40,
+    "notes": "XY scenes morph pulse, saw and sub layers through drive and stereo echo with polyphonic attack glides in place of Monique’s mono legato behavior. Imports Scala."
+  },
+  "14": {
+    "title": "Pocket pulses",
+    "kind": "CurveBrush",
+    "labels": [
+      "Duty",
+      "Triangle",
+      "Quantize",
+      "Noise"
+    ],
+    "knobs": [
+      0.35,
+      0.45,
+      0.45,
+      0.16
+    ],
+    "role": "synth",
+    "note": 57,
+    "notes": "Stepped triangle, pulse and shift-register noise follow a painted rhythm without console emulation or ROM playback. Imports Scala."
+  },
+  "19": {
+    "title": "Hex operators",
+    "kind": "Matrix",
+    "labels": [
+      "Index",
+      "Cross",
+      "Feedback",
+      "Ratio"
+    ],
+    "knobs": [
+      0.42,
+      0.33,
+      0.13,
+      0.49
+    ],
+    "role": "synth",
+    "note": 55,
+    "notes": "Six operators support all fifteen forward routes, signed feedback, phase, ring and frequency modulation via MIDI. The Atlas patch and modulation editor do not load Six Sines presets or custom wavetables. Imports DX7, Scala."
+  },
+  "20": {
+    "title": "Eight reeds",
+    "kind": "Matrix",
+    "labels": [
+      "Spread",
+      "Coupling",
+      "Drones",
+      "Tremolo"
+    ],
+    "knobs": [
+      0.34,
+      0.48,
+      0.39,
+      0.57
+    ],
+    "role": "synth",
+    "note": 45,
+    "notes": "Each key starts eight cross-coupled oscillators with independent beating and stereo separation in a compact drone model. Imports DX7, Scala."
+  },
+  "22": {
+    "title": "Feedback graph",
+    "kind": "Matrix",
+    "labels": [
+      "Ratio",
+      "Fold",
+      "Return",
+      "Smear"
+    ],
+    "knobs": [
+      0.26,
+      0.54,
+      0.65,
+      0.32
+    ],
+    "role": "synth",
+    "note": 45,
+    "notes": "A feedback oscillator pair, wavefolder and pitched loop form one matrix-controlled graph without an arbitrary graph editor. Imports DX7, Scala."
+  },
+  "23": {
+    "title": "Four poles",
+    "kind": "FilterRouting",
+    "labels": [
+      "Saw",
+      "Detune",
+      "Resonance",
+      "Sweep"
+    ],
+    "knobs": [
+      0.7,
+      0.51,
+      0.41,
+      0.56
+    ],
+    "role": "synth",
+    "note": 43,
+    "notes": "Saw and pulse oscillators feed a saturated four-stage ladder and editable routing without component-level circuit simulation. Imports Scala."
+  },
+  "26": {
+    "title": "Double scan",
+    "kind": "Keyframes",
+    "labels": [
+      "Balance",
+      "Detune",
+      "Warp",
+      "Cutoff"
+    ],
+    "knobs": [
+      0.53,
+      0.27,
+      0.18,
+      0.68
+    ],
+    "role": "wave",
+    "note": 55,
+    "notes": "Two wavetable oscillators blend the selected cycle with an editable keyframe. Import cycles from WT or audio files. Imports Scala, Wavetable."
+  },
+  "28": {
+    "title": "Deep strike",
+    "kind": "TransientWindow",
+    "labels": [
+      "Punch",
+      "Fall",
+      "Decay",
+      "Clip"
+    ],
+    "knobs": [
+      0.49,
+      0.44,
+      0.42,
+      0.29
+    ],
+    "role": "synth",
+    "note": 33,
+    "notes": "The diode pulse shaper feeds the linear, basic or bouncy resonator. Atlas maps the trigger, noise and output stage to four dials and three editable transient regions. It omits the upstream portamento and full preset controls. Imports Scala."
+  },
+  "31": {
+    "title": "Layered mallet",
+    "kind": "VelocityFan",
+    "labels": [
+      "Attack",
+      "Body",
+      "Metal",
+      "Chime"
+    ],
+    "knobs": [
+      0.53,
+      0.37,
+      0.55,
+      0.31
+    ],
+    "role": "synth",
+    "note": 64,
+    "notes": "A velocity-shaped FM mallet and pitched attack approximate one hardware voice without the Yamaha firmware or sample ROM. Imports DX7, Scala."
+  },
+  "32": {
+    "title": "Arcade chorus",
+    "kind": "CurveBrush",
+    "labels": [
+      "Width",
+      "Sync",
+      "Edge",
+      "Chorus"
+    ],
+    "knobs": [
+      0.45,
+      0.42,
+      0.61,
+      0.56
+    ],
+    "role": "synth",
+    "note": 60,
+    "notes": "This selection from the collection concept combines pulse sync with a spatially offset chorus and omits the other plugins. Imports Scala."
+  },
+  "35": {
+    "title": "Weather seed",
+    "kind": "Variations",
+    "labels": [
+      "Rain",
+      "Wind",
+      "Gust",
+      "Drops"
+    ],
+    "knobs": [
+      0.44,
+      0.72,
+      0.32,
+      0.45
+    ],
+    "role": "synth",
+    "note": 53,
+    "notes": "Branchable wind resonances and pitched droplets generate textures procedurally without a text prompt or remote model. Imports Scala."
+  },
+  "37": {
+    "title": "Felt hammer",
+    "kind": "VelocityFan",
+    "labels": [
+      "Felt",
+      "Stretch",
+      "Unison",
+      "Decay"
+    ],
+    "knobs": [
+      0.48,
+      0.31,
+      0.41,
+      0.58
+    ],
+    "role": "synth",
+    "note": 60,
+    "notes": "Up to twelve inharmonic modes per key, beating and hammer noise form a velocity-sensitive piano without ONNX inference. Imports Scala."
+  },
+  "38": {
+    "title": "Cast bronze",
+    "kind": "Partials",
+    "labels": [
+      "Aspect",
+      "Material",
+      "Friction",
+      "Mallet"
+    ],
+    "knobs": [
+      0.57,
+      0.39,
+      0.41,
+      0.22
+    ],
+    "role": "synth",
+    "note": 55,
+    "notes": "Painted excitation levels drive a rectangular plate mode bank with editable aspect and material controls in place of a learned geometry solver. Imports Scala."
+  },
+  "46": {
+    "title": "Clocked pulse",
+    "kind": "FilterRouting",
+    "labels": [
+      "Pulse",
+      "Ring",
+      "Sync",
+      "Grit"
+    ],
+    "knobs": [
+      0.43,
+      0.49,
+      0.48,
+      0.42
+    ],
+    "role": "synth",
+    "note": 50,
+    "notes": "The SID square ring modulator and low-pass section now follow VSTSID. Pulse generation, sync, grit and animated filter routing remain Atlas designs. Imports Scala."
+  },
+  "50": {
+    "title": "Unison edge",
+    "kind": "LoopEnvelope",
+    "labels": [
+      "Swarm",
+      "Pulse",
+      "Spread",
+      "Envelope"
+    ],
+    "knobs": [
+      0.63,
+      0.45,
+      0.42,
+      0.57
+    ],
+    "role": "synth",
+    "note": 52,
+    "notes": "A detuned saw bank, pulse oscillator and resonant envelope filter implement a local subtractive patch without Synth1 preset compatibility. Imports DX7, Scala."
+  },
+  "56": {
+    "title": "Glass currents",
+    "kind": "Variations",
+    "labels": [
+      "Shards",
+      "Drift",
+      "Air",
+      "Shimmer"
+    ],
+    "knobs": [
+      0.52,
+      0.55,
+      0.65,
+      0.46
+    ],
+    "role": "synth",
+    "note": 58,
+    "notes": "Seeded patch variations drive resonant clusters and drifting noise without text generation, Stable Audio weights or MLX. Imports Scala."
+  },
+  "59": {
+    "title": "Glass syllable",
+    "kind": "Mpe",
+    "labels": [
+      "Mouth",
+      "Tension",
+      "Vibrato",
+      "Crystal"
+    ],
+    "knobs": [
+      0.46,
+      0.54,
+      0.41,
+      0.45
+    ],
+    "role": "synth",
+    "note": 60,
+    "notes": "Vowel resonators and an octave ring respond to pitch and pressure without a neural motor model or physical 3D tract. Imports Scala."
+  },
+  "62": {
+    "title": "Split tuning",
+    "kind": "Mpe",
+    "labels": [
+      "Division",
+      "Degree",
+      "FM",
+      "Pulse"
+    ],
+    "knobs": [
+      0.45,
+      0.23,
+      0.31,
+      0.36
+    ],
+    "role": "synth",
+    "note": 54,
+    "notes": "Pulse and phase modulation add a selectable equal-division interval above each root. A Scala mapping can retune or mute individual keys. Imports DX7, Scala."
+  },
+  "64": {
+    "title": "Soundboard",
+    "kind": "VelocityFan",
+    "labels": [
+      "Hammer",
+      "Bridge",
+      "Decay",
+      "Duplex"
+    ],
+    "knobs": [
+      0.45,
+      0.42,
+      0.51,
+      0.34
+    ],
+    "role": "synth",
+    "note": 55,
+    "notes": "Each note couples three detuned string delays to a duplex resonator with no shared piano soundboard simulation. Imports Scala."
+  },
+  "69": {
+    "title": "Jaw spring",
+    "kind": "CurveBrush",
+    "labels": [
+      "Twist",
+      "Pluck",
+      "Twang",
+      "Body"
+    ],
+    "knobs": [
+      0.48,
+      0.44,
+      0.53,
+      0.37
+    ],
+    "role": "synth",
+    "note": 45,
+    "notes": "The jaw-harp selection shapes a pulsing reed through moving mouth resonances and omits the collection’s remaining plugins and MCP control. Imports Scala."
+  },
+  "71": {
+    "title": "Light trace",
+    "kind": "Keyframes",
+    "labels": [
+      "Contrast",
+      "Smear",
+      "Edge",
+      "Scan"
+    ],
+    "knobs": [
+      0.55,
+      0.43,
+      0.21,
+      0.51
+    ],
+    "role": "wave",
+    "note": 53,
+    "notes": "The six-shape LFO scans keyframes at a free or synchronized rate through five native filter modes. The Atlas wave editor and effects differ from the original image-to-wavetable workflow. Imports Scala, Wavetable."
+  },
+  "72": {
+    "title": "Patch current",
+    "kind": "Matrix",
+    "labels": [
+      "Pulse",
+      "Filter",
+      "LFO",
+      "Echo"
+    ],
+    "knobs": [
+      0.46,
+      0.43,
+      0.47,
+      0.37
+    ],
+    "role": "synth",
+    "note": 52,
+    "notes": "A modulation matrix routes controls to a pulse and ramp pair, variable filter, feedback and stereo echo within a fixed module set. Imports Scala."
+  },
+  "77": {
+    "title": "Tine stack",
+    "kind": "VelocityFan",
+    "labels": [
+      "Tine",
+      "Hammer",
+      "Ratio",
+      "Wood"
+    ],
+    "knobs": [
+      0.42,
+      0.62,
+      0.31,
+      0.39
+    ],
+    "role": "synth",
+    "note": 57,
+    "notes": "A factory tine piano layers two modulation stacks and velocity contours. Alternatively use a six-operator DX7 bank. Chip timing differs from the hardware. Imports DX7, Scala."
+  },
+  "80": {
+    "title": "Silk bridge",
+    "kind": "Mpe",
+    "labels": [
+      "Pluck",
+      "Bend",
+      "Damping",
+      "Bloom"
+    ],
+    "knobs": [
+      0.44,
+      0.65,
+      0.48,
+      0.21
+    ],
+    "role": "synth",
+    "note": 53,
+    "notes": "The string uses four-point Lagrange interpolation and pitch-compensated damping through five body resonances. Atlas uses a seeded pluck and two sympathetic strings instead of the complete bridge and tuning system. Imports Scala."
+  },
+  "91": {
+    "title": "Spiral pair",
+    "kind": "Matrix",
+    "labels": [
+      "Chaos",
+      "Spin",
+      "Width",
+      "Sync"
+    ],
+    "knobs": [
+      0.47,
+      0.52,
+      0.54,
+      0.22
+    ],
+    "role": "synth",
+    "note": 50,
+    "notes": "Four chaotic oscillator models from Spiro modulate a stereo oscillator pair. The modular patch graph and original controller layouts are absent. Imports Scala."
+  },
+  "93": {
+    "title": "Twin syrinx",
+    "kind": "LinkedLanes",
+    "labels": [
+      "Trill",
+      "Syrinx",
+      "Chirp",
+      "Whistle"
+    ],
+    "knobs": [
+      0.47,
+      0.61,
+      0.46,
+      0.38
+    ],
+    "role": "synth",
+    "note": 75,
+    "notes": "Two oversampled nonlinear syrinx sources exchange pressure through a fractional trachea delay. Atlas supplies the trill, pressure, pitch and tract controls. The full Downspout collection and respiratory model are absent. Imports Scala."
+  },
+  "95": {
+    "title": "Twin ramp",
+    "kind": "FilterRouting",
+    "labels": [
+      "Shape",
+      "Drift",
+      "Cutoff",
+      "Resonance"
+    ],
+    "knobs": [
+      0.41,
+      0.53,
+      0.39,
+      0.38
+    ],
+    "role": "synth",
+    "note": 48,
+    "notes": "Pulse, saw and triangle layers feed a resonant state-variable filter and the Atlas routing network in a local virtual-analog design. Imports Scala."
+  },
+  "96": {
+    "title": "Harmonic imprint",
+    "kind": "Partials",
+    "labels": [
+      "Analyze",
+      "Tilt",
+      "Spread",
+      "Decay"
+    ],
+    "knobs": [
+      0.61,
+      0.51,
+      0.43,
+      0.44
+    ],
+    "role": "sample",
+    "note": 57,
+    "notes": "Per-note resonators track live stereo harmonics or use a loaded sample as the exciter. The partial editor blends a drawn spectrum with the analysis. Imports Scala, Audio."
+  },
+  "101": {
+    "title": "Tongue clicks",
+    "kind": "LinkedLanes",
+    "labels": [
+      "Tongue",
+      "Lips",
+      "Clicks",
+      "Nose"
+    ],
+    "knobs": [
+      0.56,
+      0.42,
+      0.33,
+      0.37
+    ],
+    "role": "synth",
+    "note": 50,
+    "notes": "Four adapted Chimera oral and nasal waveguides articulate periodic noise clicks and vowels without a text-to-phoneme sequence. Imports Scala."
+  },
+  "102": {
+    "title": "Chapel voices",
+    "kind": "LoopEnvelope",
+    "labels": [
+      "Vowel",
+      "Blend",
+      "Scatter",
+      "Room"
+    ],
+    "knobs": [
+      0.51,
+      0.61,
+      0.44,
+      0.29
+    ],
+    "role": "synth",
+    "note": 55,
+    "notes": "Each key layers four independently phased registers with vowel controls and a reflection, without lyric parsing or independent SATB part assignment. Imports Scala."
+  },
+  "103": {
+    "title": "Breath cloud",
+    "kind": "Grains",
+    "labels": [
+      "Breath",
+      "Reed",
+      "Body",
+      "Scatter"
+    ],
+    "knobs": [
+      0.55,
+      0.47,
+      0.39,
+      0.54
+    ],
+    "role": "synth",
+    "note": 55,
+    "notes": "An air-driven reed excites a dry resonator and individually panned grains over rolling history, with hold repeating random choices and freeze narrowing the scan. Imports Scala."
+  },
+  "104": {
+    "title": "Bamboo film",
+    "kind": "Mpe",
+    "labels": [
+      "Jet",
+      "Membrane",
+      "Breath",
+      "Bore"
+    ],
+    "knobs": [
+      0.41,
+      0.51,
+      0.37,
+      0.47
+    ],
+    "role": "synth",
+    "note": 69,
+    "notes": "Three implicit membrane modes and a delayed turbulent air return excite the Atlas fractional-delay bore. The full radiation network and oversampled blowing model are absent. Imports Scala."
+  },
+  "105": {
+    "title": "Living pipes",
+    "kind": "Partials",
+    "labels": [
+      "Foot",
+      "Flute",
+      "Mixture",
+      "Tremulant"
+    ],
+    "knobs": [
+      0.63,
+      0.69,
+      0.36,
+      0.37
+    ],
+    "role": "synth",
+    "note": 53,
+    "notes": "Three additive footages per key share painted levels, wind variation and tremulant within a fixed organ registration. Imports Scala."
+  },
+  "106": {
+    "title": "Offset strings",
+    "kind": "VelocityFan",
+    "labels": [
+      "Pick",
+      "Pickup",
+      "Double",
+      "Tone"
+    ],
+    "knobs": [
+      0.43,
+      0.51,
+      0.49,
+      0.68
+    ],
+    "role": "synth",
+    "note": 45,
+    "notes": "Coil aperture sensing, P90 and humbucker filters and the lead and rhythm circuits follow the upstream guitar models. The pluck, strings and amplifier path differ. Imports Scala."
+  },
+  "107": {
+    "title": "Formant speech",
+    "kind": "LinkedLanes",
+    "labels": [
+      "Vowel",
+      "Fricative",
+      "Syllables",
+      "Flutter"
+    ],
+    "knobs": [
+      0.4,
+      0.59,
+      0.57,
+      0.21
+    ],
+    "role": "synth",
+    "note": 52,
+    "notes": "Voiced and noisy excitations sweep a vowel bank at the syllable rate without a text-to-speech front end. Imports Scala."
+  },
+  "108": {
+    "title": "Four petals",
+    "kind": "Scenes",
+    "labels": [
+      "Chaos",
+      "Spread",
+      "Swirl",
+      "Nectar"
+    ],
+    "knobs": [
+      0.43,
+      0.41,
+      0.48,
+      0.51
+    ],
+    "role": "synth",
+    "note": 50,
+    "notes": "The Lorenz pollinator moves four width-latched pulse oscillators and their derived triangle signals. The four-note mix, scene routing and effects are local to Atlas. Imports Scala."
+  },
+  "109": {
+    "title": "Struck bins",
+    "kind": "Partials",
+    "labels": [
+      "Sweep",
+      "Inharmonic",
+      "Sustain",
+      "Pluck"
+    ],
+    "knobs": [
+      0.41,
+      0.28,
+      0.58,
+      0.44
+    ],
+    "role": "synth",
+    "note": 45,
+    "notes": "A staggered additive bank strums the painted spectrum with adjustable dispersion and decay in place of a full spectral interaction surface. Imports Scala."
+  },
+  "116": {
+    "title": "Folded summit",
+    "kind": "Keyframes",
+    "labels": [
+      "Shape",
+      "Density",
+      "Detune",
+      "Fold"
+    ],
+    "knobs": [
+      0.51,
+      0.69,
+      0.34,
+      0.22
+    ],
+    "role": "wave",
+    "note": 50,
+    "notes": "The folded oscillators run through a two- or four-pole OTA filter, asymmetric diode saturation and a 2x decimator. Firmware patches, bank loading and the full modulation system are absent. Imports Scala, Wavetable."
+  },
+  "117": {
+    "title": "Moving ranks",
+    "kind": "Partials",
+    "labels": [
+      "Formant",
+      "Sweep",
+      "Rate",
+      "Tilt"
+    ],
+    "knobs": [
+      0.53,
+      0.57,
+      0.41,
+      0.44
+    ],
+    "role": "synth",
+    "note": 52,
+    "notes": "A packed inverse FFT renders 64 harmonics with a moving 128-band formant contour and cubic playback. Firmware, PCM ROM, patch files and the full harmonic envelope engine are absent. Imports Scala."
+  },
+  "118": {
+    "title": "Traveling frames",
+    "kind": "Keyframes",
+    "labels": [
+      "Travel",
+      "Rate",
+      "Offset",
+      "Echo"
+    ],
+    "knobs": [
+      0.54,
+      0.35,
+      0.43,
+      0.34
+    ],
+    "role": "wave",
+    "note": 53,
+    "notes": "Atlas keyframes run at 44.1 kHz through the upstream 20-bit stereo DAC and reconstruction filter. The CPU, firmware, factory waves and Transwave file support are absent. Imports Scala, Wavetable."
+  },
+  "119": {
+    "title": "Expansion pulse",
+    "kind": "CurveBrush",
+    "labels": [
+      "Duty",
+      "Sub",
+      "Saw",
+      "Hiss"
+    ],
+    "knobs": [
+      0.54,
+      0.52,
+      0.48,
+      0.21
+    ],
+    "role": "synth",
+    "note": 53,
+    "notes": "Held RP2A03 pulse, triangle and noise channels run on integer NTSC dividers. Atlas supplies the stepped expansion saw. This does not emulate the full register bus, sweep envelopes, additional expansions or tracker sequences. Imports Scala."
+  },
+  "140": {
+    "title": "Four engines",
+    "kind": "Scenes",
+    "labels": [
+      "String",
+      "Modal",
+      "Vowel",
+      "Index"
+    ],
+    "knobs": [
+      0.65,
+      0.49,
+      0.38,
+      0.41
+    ],
+    "role": "synth",
+    "note": 56,
+    "notes": "The four selected layers cover a plucked string, modal plate, vowel resonator and phase-modulated carrier from the larger engine concept. Imports DX7, Scala."
+  },
+  "142": {
+    "title": "Reel playback",
+    "kind": "Keyframes",
+    "labels": [
+      "Tune",
+      "Wow",
+      "Flutter",
+      "Blend"
+    ],
+    "knobs": [
+      0.5,
+      0.31,
+      0.37,
+      0.55
+    ],
+    "role": "wave",
+    "note": 57,
+    "notes": "A picked wave and editable keyframes blend under independent wow and flutter without Python rendering or third-party preset import. Imports Scala, Wavetable."
+  },
+  "143": {
+    "title": "Variable state",
+    "kind": "FilterRouting",
+    "labels": [
+      "Pulse",
+      "Sweep",
+      "Notch",
+      "Resonance"
+    ],
+    "knobs": [
+      0.42,
+      0.54,
+      0.49,
+      0.44
+    ],
+    "role": "synth",
+    "note": 47,
+    "notes": "A pair of detuned oscillators feeds a state-variable sweep through a notch in place of component-level SEM simulation. Imports Scala."
+  },
+  "145": {
+    "title": "Breath ribbon",
+    "kind": "Mpe",
+    "labels": [
+      "Column",
+      "Reed",
+      "Noise",
+      "Breath"
+    ],
+    "knobs": [
+      0.41,
+      0.49,
+      0.23,
+      0.57
+    ],
+    "role": "synth",
+    "note": 62,
+    "notes": "A velocity-sensitive breath envelope and a tuned damped comb excite the Atlas reed and bore. The suite’s other instrument models, patch libraries and recording features are absent. Imports Scala."
+  }
+}
