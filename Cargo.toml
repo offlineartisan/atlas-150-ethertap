@@ -1,6 +1,6 @@
 [package]
 name = "atlas-150-ethertap"
-version = "0.3.0"
+version = "0.4.0"
 edition = "2024"
 license = "MIT"
 description = "Zero-audio VST3 that locks a Behringer X32 / Midas M32 mixer's internal delay tempo to DAW BPM over OSC"

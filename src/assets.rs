@@ -176,12 +176,12 @@ fn model_text(bytes: &[u8]) -> Result<&str, String> {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
     use std::io::Write;
 
     const MODEL:&[u8]=br#"{"version":"0.5.4","architecture":"Linear","config":{"receptive_field":1,"bias":false},"weights":[0.5],"sample_rate":48000}"#;
-    fn wav(rate: u32, channels: u16, samples: &[i16]) -> Vec<u8> {
+    pub(crate) fn wav(rate: u32, channels: u16, samples: &[i16]) -> Vec<u8> {
         let size = 2 * samples.len() as u32;
         let mut out = b"RIFF".to_vec();
         out.extend((36 + size).to_le_bytes());

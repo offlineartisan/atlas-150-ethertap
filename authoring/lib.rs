@@ -12,10 +12,11 @@ mod panel;
 pub mod shelf;
 #[cfg(test)]
 mod tests;
+mod wb_theme;
 pub mod workbench_state;
 use gedk::prelude::*;
 
-pub const DESIGN: &str = "arcade-phosphor-v1";
+pub const DESIGN: &str = wb_theme::design_for(device::ID);
 pub fn window_options() -> WindowOptions {
     WindowOptions {
         title: format!(

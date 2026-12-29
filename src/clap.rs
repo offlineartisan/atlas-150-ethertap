@@ -96,8 +96,9 @@ pub struct clap_host {
     pub vendor: *const c_char,
     pub url: *const c_char,
     pub version: *const c_char,
-    pub get_extension:
-        Option<unsafe extern "C" fn(host: *const clap_host, extension_id: *const c_char) -> *const c_void>,
+    pub get_extension: Option<
+        unsafe extern "C" fn(host: *const clap_host, extension_id: *const c_char) -> *const c_void,
+    >,
     pub request_restart: Option<unsafe extern "C" fn(host: *const clap_host)>,
     pub request_process: Option<unsafe extern "C" fn(host: *const clap_host)>,
     pub request_callback: Option<unsafe extern "C" fn(host: *const clap_host)>,
@@ -213,7 +214,10 @@ pub struct clap_input_events {
     pub ctx: *mut c_void,
     pub size: Option<unsafe extern "C" fn(list: *const clap_input_events) -> u32>,
     pub get: Option<
-        unsafe extern "C" fn(list: *const clap_input_events, index: u32) -> *const clap_event_header,
+        unsafe extern "C" fn(
+            list: *const clap_input_events,
+            index: u32,
+        ) -> *const clap_event_header,
     >,
 }
 
@@ -273,7 +277,7 @@ const CLAP_PORT_IS_MAIN: u32 = 1 << 0;
 const CLAP_NOTE_DIALECT_CLAP: u32 = 1 << 0;
 const CLAP_NOTE_DIALECT_MIDI: u32 = 1 << 1;
 const CLAP_PARAM_IS_STEPPED: u32 = 1 << 0;
-const CLAP_PARAM_IS_AUTOMATABLE: u32 = 1 << 2;
+const CLAP_PARAM_IS_AUTOMATABLE: u32 = 1 << 5;
 
 #[repr(C)]
 pub struct clap_audio_port_info {
@@ -457,30 +461,28 @@ pub struct clap_plugin_gui {
         ) -> bool,
     >,
     pub destroy: Option<unsafe extern "C" fn(plugin: *const clap_plugin)>,
-    pub set_scale: Option<unsafe extern "C" fn(plugin: *const clap_plugin, scale: c_double) -> bool>,
+    pub set_scale:
+        Option<unsafe extern "C" fn(plugin: *const clap_plugin, scale: c_double) -> bool>,
     pub get_size: Option<
         unsafe extern "C" fn(plugin: *const clap_plugin, width: *mut u32, height: *mut u32) -> bool,
     >,
     pub can_resize: Option<unsafe extern "C" fn(plugin: *const clap_plugin) -> bool>,
     pub get_resize_hints: Option<
-        unsafe extern "C" fn(
-            plugin: *const clap_plugin,
-            hints: *mut clap_gui_resize_hints,
-        ) -> bool,
+        unsafe extern "C" fn(plugin: *const clap_plugin, hints: *mut clap_gui_resize_hints) -> bool,
     >,
     pub adjust_size: Option<
         unsafe extern "C" fn(plugin: *const clap_plugin, width: *mut u32, height: *mut u32) -> bool,
     >,
-    pub set_size: Option<
-        unsafe extern "C" fn(plugin: *const clap_plugin, width: u32, height: u32) -> bool,
-    >,
+    pub set_size:
+        Option<unsafe extern "C" fn(plugin: *const clap_plugin, width: u32, height: u32) -> bool>,
     pub set_parent: Option<
         unsafe extern "C" fn(plugin: *const clap_plugin, window: *const clap_window) -> bool,
     >,
     pub set_transient: Option<
         unsafe extern "C" fn(plugin: *const clap_plugin, window: *const clap_window) -> bool,
     >,
-    pub suggest_title: Option<unsafe extern "C" fn(plugin: *const clap_plugin, title: *const c_char)>,
+    pub suggest_title:
+        Option<unsafe extern "C" fn(plugin: *const clap_plugin, title: *const c_char)>,
     pub show: Option<unsafe extern "C" fn(plugin: *const clap_plugin) -> bool>,
     pub hide: Option<unsafe extern "C" fn(plugin: *const clap_plugin) -> bool>,
 }
@@ -540,7 +542,7 @@ fn descriptors() -> &'static DescriptorStore {
             strings.last().unwrap().as_ptr()
         };
         let vendor = push(&mut strings, "Offline Artisan / GEDK");
-        let version = push(&mut strings, "0.3.0");
+        let version = push(&mut strings, env!("CARGO_PKG_VERSION"));
         let gedk_url = push(&mut strings, "https://github.com/offlineartisan/gedk");
         let f_inst = push(&mut strings, "instrument");
         let f_synth = push(&mut strings, "synthesizer");
@@ -555,7 +557,11 @@ fn descriptors() -> &'static DescriptorStore {
             let slug = format!("atlas-{id:03}-{}", slug_for(spec.name));
             let cid = push(&mut strings, &format!("com.offlineartisan.{slug}"));
             let name = push(&mut strings, spec.name);
-            let url = push(&mut strings, &format!("https://github.com/offlineartisan/{slug}"));
+            const PACKAGES: [&str; 150] = include!("packages.rs");
+            let url = push(
+                &mut strings,
+                &format!("https://github.com/offlineartisan/{}", PACKAGES[id - 1]),
+            );
             let desc = push(
                 &mut strings,
                 &format!("{} — GEDK real-time stereo CLAP plugin", spec.name),
@@ -903,6 +909,9 @@ unsafe extern "C" fn plugin_process(
             }
         }
     }
+    inst.shared
+        .spectrum
+        .publish(inst.engine.rack.live.spectrum());
     CLAP_PROCESS_CONTINUE
 }
 
@@ -966,7 +975,10 @@ unsafe extern "C" fn audio_ports_get(
     }
     let out = unsafe { &mut *port_info };
     out.id = if is_input { 0 } else { 1 };
-    write_cstr(&mut out.name, if is_input { "Audio In" } else { "Audio Out" });
+    write_cstr(
+        &mut out.name,
+        if is_input { "Audio In" } else { "Audio Out" },
+    );
     out.flags = CLAP_PORT_IS_MAIN;
     out.channel_count = 2;
     out.port_type = c"stereo".as_ptr();
@@ -1041,7 +1053,9 @@ unsafe extern "C" fn params_get_info(
     let out = unsafe { &mut *param_info };
     out.id = param_index;
     out.flags = CLAP_PARAM_IS_AUTOMATABLE
-        | if spec.steps[i] > 0 {
+        | if i == 5 { 1 << 4 } else { 0 }
+        | if spec.steps[i] == 1 {
+            // CLAP steps are integers, our port values span 0..1.
             CLAP_PARAM_IS_STEPPED
         } else {
             0
@@ -1147,10 +1161,7 @@ static PARAMS: clap_plugin_params = clap_plugin_params {
 
 // ── State ───────────────────────────────────────────────────────────────────
 
-unsafe extern "C" fn state_save(
-    plugin: *const clap_plugin,
-    stream: *const clap_ostream,
-) -> bool {
+unsafe extern "C" fn state_save(plugin: *const clap_plugin, stream: *const clap_ostream) -> bool {
     let (Some(inst), false) = (unsafe { inst_ref(plugin) }, stream.is_null()) else {
         return false;
     };
@@ -1188,10 +1199,7 @@ unsafe extern "C" fn state_save(
     true
 }
 
-unsafe extern "C" fn state_load(
-    plugin: *const clap_plugin,
-    stream: *const clap_istream,
-) -> bool {
+unsafe extern "C" fn state_load(plugin: *const clap_plugin, stream: *const clap_istream) -> bool {
     let (Some(inst), false) = (unsafe { inst_mut(plugin) }, stream.is_null()) else {
         return false;
     };
@@ -1201,7 +1209,13 @@ unsafe extern "C" fn state_load(
     let mut buf = Vec::new();
     let mut chunk = [0u8; 4096];
     loop {
-        let n = unsafe { read_fn(stream, chunk.as_mut_ptr() as *mut c_void, chunk.len() as u64) };
+        let n = unsafe {
+            read_fn(
+                stream,
+                chunk.as_mut_ptr() as *mut c_void,
+                chunk.len() as u64,
+            )
+        };
         if n < 0 {
             return false;
         }
@@ -1301,7 +1315,11 @@ struct GuiSurface {
 
 #[cfg(target_os = "linux")]
 impl GuiSurface {
-    fn create(parent: u64, id: usize, shared: Arc<Shared>) -> Result<Self, Box<dyn std::error::Error>> {
+    fn create(
+        parent: u64,
+        id: usize,
+        shared: Arc<Shared>,
+    ) -> Result<Self, Box<dyn std::error::Error>> {
         use x11rb::connection::Connection;
         use x11rb::protocol::xproto::*;
         use x11rb::wrapper::ConnectionExt as _;
@@ -1411,14 +1429,29 @@ impl GuiSurface {
         while let Ok(Some(ev)) = self.conn.poll_for_event() {
             match ev {
                 Event::Expose(_) => exposed = true,
-                Event::ButtonPress(e) if e.detail == 1 => {
-                    self.panel.pointer(0, e.event_x as f32, e.event_y as f32, (u16::from(e.state) & 1) != 0);
+                Event::ButtonPress(e) if matches!(e.detail, 1 | 3 | 4 | 5) => {
+                    self.panel.pointer(
+                        e.detail,
+                        e.event_x as f32,
+                        e.event_y as f32,
+                        (u16::from(e.state) & 1) != 0,
+                    );
                 }
                 Event::ButtonRelease(e) if e.detail == 1 => {
-                    self.panel.pointer(2, e.event_x as f32, e.event_y as f32, (u16::from(e.state) & 1) != 0);
+                    self.panel.pointer(
+                        2,
+                        e.event_x as f32,
+                        e.event_y as f32,
+                        (u16::from(e.state) & 1) != 0,
+                    );
                 }
                 Event::MotionNotify(e) => {
-                    self.panel.pointer(1, e.event_x as f32, e.event_y as f32, (u16::from(e.state) & 1) != 0);
+                    self.panel.pointer(
+                        0,
+                        e.event_x as f32,
+                        e.event_y as f32,
+                        (u16::from(e.state) & 1) != 0,
+                    );
                 }
                 _ => {}
             }
@@ -1439,7 +1472,177 @@ impl Drop for GuiSurface {
 }
 
 #[cfg(target_os = "macos")]
-struct GuiSurface {
+mod cocoa {
+    use super::macos_ffi::*;
+    use super::*;
+    use std::{
+        cell::RefCell,
+        collections::HashMap,
+        rc::{Rc, Weak},
+    };
+    type Id = *mut c_void;
+    type Handler = unsafe extern "C" fn(Id, Id, Id);
+    unsafe extern "C" {
+        fn objc_allocateClassPair(base: Id, name: *const c_char, extra: usize) -> Id;
+        fn objc_registerClassPair(cls: Id);
+        fn class_addMethod(cls: Id, sel: Id, imp: Handler, types: *const c_char) -> bool;
+    }
+    thread_local! {
+        // NSView and all CLAP GUI operations run on the main thread. Never
+        // retain an address into a movable Instance or a panel across a call.
+        static VIEWS:RefCell<HashMap<Id,Weak<RefCell<MacView>>>> = RefCell::new(HashMap::new());
+    }
+    pub(super) struct GuiSurface {
+        state: Rc<RefCell<MacView>>,
+        timer: Id,
+    }
+    unsafe extern "C" fn handle(view: Id, cmd: Id, event: Id) {
+        let Some(state) = VIEWS.with(|v| v.borrow().get(&view).and_then(Weak::upgrade)) else {
+            return;
+        };
+        let Ok(mut surface) = state.try_borrow_mut() else {
+            return;
+        };
+        unsafe {
+            let sel = |s: &CStr| sel_registerName(s.as_ptr());
+            if cmd == sel(c"atlasRefresh:") {
+                surface.pump();
+                return;
+            }
+            let location: unsafe extern "C" fn(Id, Id) -> NSPoint =
+                std::mem::transmute(objc_msgSend as *const ());
+            let convert: unsafe extern "C" fn(Id, Id, NSPoint, Id) -> NSPoint =
+                std::mem::transmute(objc_msgSend as *const ());
+            let modifiers: unsafe extern "C" fn(Id, Id) -> usize =
+                std::mem::transmute(objc_msgSend as *const ());
+            let delta: unsafe extern "C" fn(Id, Id) -> f64 =
+                std::mem::transmute(objc_msgSend as *const ());
+            let pos = convert(
+                view,
+                sel(c"convertPoint:fromView:"),
+                location(event, sel(c"locationInWindow")),
+                ptr::null_mut(),
+            );
+            let shift = modifiers(event, sel(c"modifierFlags")) & (1 << 17) != 0;
+            let kind = if cmd == sel(c"mouseDown:") {
+                1
+            } else if cmd == sel(c"mouseUp:") {
+                2
+            } else if cmd == sel(c"rightMouseDown:") {
+                3
+            } else if cmd == sel(c"scrollWheel:") {
+                let d = delta(event, sel(c"scrollingDeltaY"));
+                if d == 0. {
+                    return;
+                }
+                if d > 0. { 4 } else { 5 }
+            } else {
+                0
+            };
+            surface
+                .panel
+                .pointer(kind, pos.x as f32, HEIGHT as f32 - pos.y as f32, shift);
+            surface.draw(true);
+        }
+    }
+    pub(super) fn view_class() -> Id {
+        static CLASS: OnceLock<usize> = OnceLock::new();
+        *CLASS.get_or_init(|| unsafe {
+            // A host may load many Atlas images. Do not share IMPs between
+            // dylibs, including when a previously unloaded address is reused.
+            let base = objc_getClass(c"NSView".as_ptr());
+            if base.is_null() {
+                return 0;
+            }
+            for nonce in 0..1024 {
+                let name = CString::new(format!(
+                    "AtlasPanel_{:x}_{nonce}",
+                    handle as *const () as usize
+                ))
+                .unwrap();
+                let class = objc_allocateClassPair(base, name.as_ptr(), 0);
+                if class.is_null() {
+                    continue;
+                }
+                for method in [
+                    c"mouseDown:",
+                    c"mouseUp:",
+                    c"mouseDragged:",
+                    c"mouseMoved:",
+                    c"rightMouseDown:",
+                    c"scrollWheel:",
+                    c"atlasRefresh:",
+                ] {
+                    if !class_addMethod(
+                        class,
+                        sel_registerName(method.as_ptr()),
+                        handle,
+                        c"v@:@".as_ptr(),
+                    ) {
+                        return 0;
+                    }
+                }
+                objc_registerClassPair(class);
+                return class as usize;
+            }
+            0
+        }) as Id
+    }
+    impl GuiSurface {
+        pub(super) fn create(
+            parent: Id,
+            id: usize,
+            shared: Arc<Shared>,
+        ) -> Result<Self, Box<dyn std::error::Error>> {
+            let state = Rc::new(RefCell::new(MacView::create(parent, id, shared)?));
+            let view = state.borrow().view;
+            VIEWS.with(|v| v.borrow_mut().insert(view, Rc::downgrade(&state)));
+            // Cocoa hosts need not implement the optional CLAP timer extension.
+            let timer = unsafe {
+                let schedule: unsafe extern "C" fn(Id, Id, f64, Id, Id, Id, bool) -> Id =
+                    std::mem::transmute(objc_msgSend as *const ());
+                schedule(
+                    objc_getClass(c"NSTimer".as_ptr()),
+                    sel_registerName(
+                        c"scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:"
+                            .as_ptr(),
+                    ),
+                    1. / 30.,
+                    view,
+                    sel_registerName(c"atlasRefresh:".as_ptr()),
+                    ptr::null_mut(),
+                    true,
+                )
+            };
+            Ok(Self { state, timer })
+        }
+        pub(super) fn show(&mut self) -> bool {
+            self.state.borrow_mut().show()
+        }
+        pub(super) fn hide(&mut self) {
+            self.state.borrow_mut().hide()
+        }
+        pub(super) fn pump(&mut self) {
+            if let Ok(mut state) = self.state.try_borrow_mut() {
+                state.pump()
+            }
+        }
+    }
+    impl Drop for GuiSurface {
+        fn drop(&mut self) {
+            unsafe {
+                let invalidate: unsafe extern "C" fn(Id, Id) =
+                    std::mem::transmute(objc_msgSend as *const ());
+                invalidate(self.timer, sel_registerName(c"invalidate".as_ptr()));
+            }
+            VIEWS.with(|v| v.borrow_mut().remove(&self.state.borrow().view));
+        }
+    }
+}
+#[cfg(target_os = "macos")]
+use cocoa::GuiSurface;
+#[cfg(target_os = "macos")]
+struct MacView {
     view: *mut c_void,
     panel: Panel,
 }
@@ -1474,16 +1677,18 @@ mod macos_ffi {
         pub fn objc_msgSend();
     }
 
+    #[link(name = "CoreFoundation", kind = "framework")]
+    unsafe extern "C" {
+        pub fn CFDataCreate(allocator: *const c_void, data: *const u8, len: isize)
+        -> *const c_void;
+        pub fn CFRelease(data: *const c_void);
+    }
+
     #[link(name = "CoreGraphics", kind = "framework")]
     unsafe extern "C" {
         pub fn CGColorSpaceCreateDeviceRGB() -> *mut c_void;
         pub fn CGColorSpaceRelease(cs: *mut c_void);
-        pub fn CGDataProviderCreateWithData(
-            info: *mut c_void,
-            data: *const c_void,
-            size: usize,
-            release_data: *const c_void,
-        ) -> *mut c_void;
+        pub fn CGDataProviderCreateWithCFData(data: *const c_void) -> *mut c_void;
         pub fn CGDataProviderRelease(provider: *mut c_void);
         pub fn CGImageCreate(
             width: usize,
@@ -1506,15 +1711,22 @@ mod macos_ffi {
 }
 
 #[cfg(target_os = "macos")]
-impl GuiSurface {
-    fn create(parent: *mut c_void, id: usize, shared: Arc<Shared>) -> Result<Self, Box<dyn std::error::Error>> {
+impl MacView {
+    fn create(
+        parent: *mut c_void,
+        id: usize,
+        shared: Arc<Shared>,
+    ) -> Result<Self, Box<dyn std::error::Error>> {
         use macos_ffi::*;
         if parent.is_null() {
             return Err("null Cocoa parent".into());
         }
         let panel = Panel::new(id, shared)?;
         unsafe {
-            let cls = objc_getClass(c"NSView".as_ptr());
+            let cls = cocoa::view_class();
+            if cls.is_null() {
+                return Err("Cocoa class registration failed".into());
+            }
             let alloc: unsafe extern "C" fn(*mut c_void, *mut c_void) -> *mut c_void =
                 std::mem::transmute(objc_msgSend as *const ());
             let init_frame: unsafe extern "C" fn(*mut c_void, *mut c_void, NSRect) -> *mut c_void =
@@ -1533,6 +1745,9 @@ impl GuiSurface {
                 },
             };
             let view = init_frame(view, sel_registerName(c"initWithFrame:".as_ptr()), frame);
+            if view.is_null() {
+                return Err("Cocoa view creation failed".into());
+            }
             set_bool(view, sel_registerName(c"setWantsLayer:".as_ptr()), true);
             add_subview(parent, sel_registerName(c"addSubview:".as_ptr()), view);
             Ok(Self { view, panel })
@@ -1576,12 +1791,19 @@ impl GuiSurface {
                 return true;
             }
             let cs = CGColorSpaceCreateDeviceRGB();
-            let provider = CGDataProviderCreateWithData(
-                ptr::null_mut(),
-                bytes.as_ptr() as *const c_void,
-                bytes.len(),
-                ptr::null(),
-            );
+            // CALayer can retain a frame beyond the next render. Give the
+            // provider immutable storage and release it with the last image.
+            let data = CFDataCreate(ptr::null(), bytes.as_ptr(), bytes.len() as isize);
+            if data.is_null() {
+                CGColorSpaceRelease(cs);
+                return false;
+            }
+            let provider = CGDataProviderCreateWithCFData(data);
+            CFRelease(data);
+            if provider.is_null() {
+                CGColorSpaceRelease(cs);
+                return false;
+            }
             // kCGBitmapByteOrder32Little (2 << 12) | kCGImageAlphaPremultipliedFirst (2) = BGRA
             let bitmap_info = (2u32 << 12) | 2u32;
             let img = CGImageCreate(
@@ -1613,7 +1835,7 @@ impl GuiSurface {
 }
 
 #[cfg(target_os = "macos")]
-impl Drop for GuiSurface {
+impl Drop for MacView {
     fn drop(&mut self) {
         use macos_ffi::*;
         if !self.view.is_null() {
@@ -1754,11 +1976,7 @@ unsafe extern "C" fn gui_adjust_size(
     true
 }
 
-unsafe extern "C" fn gui_set_size(
-    _plugin: *const clap_plugin,
-    width: u32,
-    height: u32,
-) -> bool {
+unsafe extern "C" fn gui_set_size(_plugin: *const clap_plugin, width: u32, height: u32) -> bool {
     width == WIDTH && height == HEIGHT
 }
 
@@ -1783,6 +2001,7 @@ unsafe extern "C" fn gui_set_parent(
     match surface {
         Ok(s) => {
             inst.gui = Some(s);
+            #[cfg(target_os = "linux")]
             if let Some(get_ext) = unsafe { (*inst.host).get_extension } {
                 let ext = unsafe { get_ext(inst.host, c"clap.timer-support".as_ptr()) }
                     as *const clap_host_timer_support;

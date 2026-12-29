@@ -1,7 +1,7 @@
 //! Per-instance native GEDK controls and UI-to-DSP handoff.
-use crate::{Engine, N, assets::Media, entry, info};
 #[cfg(feature = "vst3")]
 use crate::vst::SendHandlerPtr;
+use crate::{Engine, N, assets::Media, entry, info};
 use gedk::{
     audio_controls::{AudioControl, ControlModel, Edit},
     platform::{Modifiers, PlatformEvent, WindowId},
@@ -313,7 +313,7 @@ pub(crate) struct View {
 impl View {
     fn new(id: usize, shared: Arc<Shared>, cx: &mut Context<Self>) -> Self {
         let kind = entry(id).kind;
-        let editor = cx.new_entity(|cx| AudioControl::new(kind, "arcade-phosphor-v1", cx));
+        let editor = cx.new_entity(|cx| AudioControl::new(kind, crate::face::design(id), cx));
         cx.subscribe(&editor, |s, e, event: &Edit, cx| {
             if *event == Edit::Begin {
                 s.editing = true;
@@ -575,7 +575,7 @@ impl Panel {
             }
             return;
         }
-        if self.graph || (36.0..205.).contains(&y) {
+        if kind == 0 || self.graph || (36.0..205.).contains(&y) {
             if kind == 1 {
                 self.graph = true;
             } else if kind == 2 {
@@ -630,7 +630,7 @@ impl Panel {
                 if x >= 682. {
                     self.shared
                         .change(5, if values[5] >= 0.5 { 0. } else { 1. });
-                } else if x >= 596. {
+                } else if x >= 596. && crate::face::load_action(self.shared.id).is_some() {
                     self.choose();
                 } else if (104.0..448.).contains(&x)
                     && self.runner.root.read(&self.runner.app).program.is_some()
@@ -717,7 +717,7 @@ mod tests {
     #[test]
     fn imported_bank_navigation_and_restore() {
         let shared = shared(77);
-        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../Examples");
+        let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/fixtures");
         let file = Media::open(77, &dir.join("Operators.syx")).unwrap();
         shared.set_media(Some(file), false).unwrap();
         let mut panel = Panel::new(77, shared.clone()).unwrap();
@@ -753,7 +753,7 @@ mod tests {
         let s = shared(8);
         let mut engine = s.at_rate(44100.);
         let original = engine.rack.clip.clone();
-        let media = Media::decode(8, include_bytes!("../../auditions/008.wav")).unwrap();
+        let media = Media::decode(8, &crate::assets::tests::wav(24000, 1, &vec![2048; 48000])).unwrap();
         s.set_media(Some(media), false).unwrap();
         assert!(s.process_changes(&mut engine));
         assert_eq!(engine.rack.clip.len(), 88200);
@@ -827,3 +827,7 @@ mod tests {
         assert_eq!(audio.join().unwrap(), 50000);
     }
 }
+
+#[cfg(test)]
+#[path = "ux.rs"]
+mod ux;

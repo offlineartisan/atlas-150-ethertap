@@ -4,45 +4,38 @@ use crate::{
     device::*,
 };
 use gedk::{
-    audio_controls::typography::PanelType,
+    audio_controls::typography::tabular,
     platform::{CursorShape, Modifiers},
     prelude::*,
 };
 
-const FACE: u32 = 0x131518;
-const PRINT: u32 = 0xdce4de;
-const ACTIVE: u32 = 0x4ee88d;
-const OFF: u32 = 0x242b2a;
-const LINE: u32 = 0x374740;
-const WELL: u32 = 0x030c07;
-const LIGHT: u32 = 0x86ffab;
-const QUIET: u32 = 0x9fb3a9;
 const KEY_NAMES: [&str; 12] = [
     "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B",
 ];
 fn row() -> Div {
     div().flex().items_center().flex_shrink_0().w_full()
 }
-fn label(s: impl Into<String>, color: u32) -> Div {
+fn label(s: impl Into<String>, color: Rgba) -> Div {
     div()
-        .font_family("Chakra Petch")
+        .font_family(PANEL.screen.typography.label.family)
         .text_size(px(11.))
         .line_height(px(15.))
-        .text_color(rgb(color))
+        .text_color(color)
         .whitespace_nowrap()
         .child(s.into())
 }
-fn number(s: impl Into<String>, color: u32) -> Div {
+fn number(s: impl Into<String>, color: Rgba) -> Div {
     div()
-        .font_family("Share Tech Mono")
-        .text_size(px(14.))
+        .font_family(PANEL.screen.typography.value.family)
+        .font_features(tabular())
+        .text_size(px(PANEL.screen.typography.value.size))
         .line_height(px(17.))
-        .text_color(rgb(color))
+        .text_color(color)
         .whitespace_nowrap()
         .child(s.into())
 }
 fn rule() -> Div {
-    div().w(px(1.)).h(px(24.)).bg(rgb(LINE))
+    div().w(px(1.)).h(px(24.)).bg(PANEL.line)
 }
 fn note_name(n: u8) -> String {
     format!("{}{}", KEY_NAMES[n as usize % 12], n / 12 - 1)
@@ -64,20 +57,22 @@ impl AppView {
                 && (self.busy() || self.failed || self.source == 4)
             || matches!(action, CommandKey::Record | CommandKey::Panic) && self.player.is_none();
         let black = matches!(action, CommandKey::Key(_)) && text.contains('#');
-        let bg = if on {
-            ACTIVE
-        } else if black {
-            WELL
-        } else {
-            OFF
-        };
-        let fg = if disabled {
-            0x87928c
+        let (bg, fg) = if disabled {
+            (PANEL.key, PANEL.disabled)
         } else if on {
-            WELL
+            (PANEL.selected, PANEL.selected_ink)
+        } else if black {
+            (PANEL.sharp, PANEL.sharp_ink)
         } else {
-            PRINT
+            (PANEL.key, PANEL.key_ink)
         };
+        let ty = PANEL.screen.typography;
+        let caption = if matches!(action, CommandKey::Key(_)) {
+            text.to_string()
+        } else {
+            ty.legend(text)
+        };
+        let size = ty.action.fit(cx, &caption, width - 4.);
         let title = match action {
             CommandKey::Key(k) => format!("Note {}", note_name(k)),
             CommandKey::Source(4) => "Live input".into(),
@@ -96,12 +91,12 @@ impl AppView {
             .flex()
             .items_center()
             .justify_center()
-            .rounded(px(2.))
-            .bg(rgb(bg))
+            .rounded(px(PANEL.key_radius))
+            .bg(bg)
             .border_1()
-            .border_color(rgb(if on { LIGHT } else { LINE }))
-            .focus(|s| s.border_color(rgb(PRINT)))
-            .hover(|s| s.border_color(rgb(ACTIVE)))
+            .border_color(if on { PANEL.accent } else { PANEL.line })
+            .focus(|s| s.border_color(PANEL.print))
+            .hover(|s| s.border_color(PANEL.accent))
             .cursor(CursorShape::PointingHand)
             .a11y_name(title)
             .a11y_role(AccessibilityRole::Button)
@@ -122,7 +117,11 @@ impl AppView {
                     w.stop_propagation()
                 }
             }))
-            .child(label(text, fg))
+            .child(
+                label(caption, fg)
+                    .font_family(ty.action.family)
+                    .text_size(px(size)),
+            )
     }
     fn dial(&self, i: usize, cx: &mut Context<Self>) -> Div {
         let v = self.value(i);
@@ -181,6 +180,10 @@ impl AppView {
                 _ => format!("{:.0}%", v * 100.),
             }
         };
+        let ty = PANEL.screen.typography;
+        let caption = ty.legend(name);
+        let name_size = ty.label.fit(cx, &caption, 74.);
+        let value_size = ty.value.fit(cx, &read, 74.);
         let f = self.focus[30 + i].clone();
         let active = self.drag.is_some_and(|(j, _, _)| j == i);
         let radius = match i {
@@ -202,9 +205,9 @@ impl AppView {
             .a11y_value(read.clone())
             .a11y_numeric(v as f64, 0., 1., 0.01)
             .border_1()
-            .border_color(rgb(if active { ACTIVE } else { FACE }))
-            .hover(|s| s.bg(rgb(0x1a211f)))
-            .focus(|s| s.border_color(rgb(LIGHT)))
+            .border_color(if active { PANEL.accent } else { PANEL.face })
+            .hover(|s| s.bg(PANEL.key))
+            .focus(|s| s.border_color(PANEL.accent))
             .cursor(CursorShape::VSize)
             .on_mouse_down(
                 MouseButton::Left,
@@ -302,7 +305,21 @@ impl AppView {
                             b.origin.y + px(26. - r * a.cos()),
                         )
                     };
-                    for (t, c) in [(1., LINE), (v, ACTIVE)] {
+                    let cap = |w: &mut Window, r: f32, color: Rgba| {
+                        w.paint_quad(PaintQuad {
+                            corner_radii: gedk::Corners::all(px(r)),
+                            ..fill(
+                                Bounds::new(
+                                    point(b.origin.x + px(27. - r), b.origin.y + px(26. - r)),
+                                    size(px(2. * r), px(2. * r)),
+                                ),
+                                color,
+                            )
+                        });
+                    };
+                    cap(w, radius - 2., PANEL.rim);
+                    cap(w, radius - 4., PANEL.cap);
+                    for (t, c) in [(1., PANEL.line), (v, PANEL.selected)] {
                         if t == 0. {
                             continue;
                         }
@@ -311,7 +328,7 @@ impl AppView {
                         for n in 1..=36 {
                             path.line_to(p(t * n as f32 / 36., radius));
                         }
-                        w.paint_path_builder(&mut path, rgb(c));
+                        w.paint_path_builder(&mut path, c);
                     }
                     let mut ticks = PathBuilder::stroke(px(1.));
                     for n in 0..=10 {
@@ -319,17 +336,17 @@ impl AppView {
                         ticks.move_to(p(t, radius + 3.));
                         ticks.line_to(p(t, radius + if n % 5 == 0 { 6. } else { 4. }));
                     }
-                    w.paint_path_builder(&mut ticks, rgb(QUIET));
+                    w.paint_path_builder(&mut ticks, PANEL.quiet);
                     let mut pointer = PathBuilder::stroke(px(2.));
                     pointer.move_to(p(v, 2.));
-                    pointer.line_to(p(v, radius - 3.));
-                    w.paint_path_builder(&mut pointer, rgb(LIGHT));
+                    pointer.line_to(p(v, radius - 4.));
+                    w.paint_path_builder(&mut pointer, PANEL.pointer);
                 })
                 .w(px(54.))
                 .h(px(50.)),
             )
-            .child(label(name, PRINT))
-            .child(number(read, LIGHT))
+            .child(label(caption, PANEL.print).text_size(px(name_size)))
+            .child(number(read, PANEL.accent).text_size(px(value_size)))
     }
     fn scope(&self, still: bool) -> Div {
         let (peaks, reading) = if let Some(p) = &self.player {
@@ -366,15 +383,22 @@ impl AppView {
             .size_full()
             .flex()
             .flex_col()
-            .bg(rgb(WELL))
+            .bg(PANEL.screen.well)
             .border_1()
-            .border_color(rgb(0x233e30))
+            .border_color(PANEL.screen.dim)
             .p(px(6.))
             .child(
                 row()
                     .justify_between()
-                    .child(label(info, LIGHT))
-                    .child(number(meter, if peak >= 1. { 0xff756d } else { LIGHT })),
+                    .child(label(info, PANEL.screen.ink))
+                    .child(number(
+                        meter,
+                        if peak >= 1. {
+                            PANEL.warning
+                        } else {
+                            PANEL.screen.ink
+                        },
+                    )),
             )
             .child(
                 canvas(move |b, w, _| {
@@ -392,7 +416,7 @@ impl AppView {
                         grid.move_to(pt(0., v));
                         grid.line_to(pt(1., v));
                     }
-                    w.paint_path_builder(&mut grid, rgb(0x183a28));
+                    w.paint_path_builder(&mut grid, PANEL.grid);
                     if let Some(levels) = &spectrum {
                         let mut bars = PathBuilder::stroke(px(1.));
                         let mut line = PathBuilder::stroke(px(1.6));
@@ -407,11 +431,11 @@ impl AppView {
                                 line.line_to(pt(x, y))
                             }
                         }
-                        w.paint_path_builder(&mut bars, rgb(0x13442c));
-                        w.paint_path_builder(&mut line, rgb(ACTIVE));
+                        w.paint_path_builder(&mut bars, PANEL.bars);
+                        w.paint_path_builder(&mut line, PANEL.left);
                         return;
                     }
-                    for (ch, color) in [ACTIVE, 0x86cfc0].into_iter().enumerate() {
+                    for (ch, color) in [PANEL.left, PANEL.right].into_iter().enumerate() {
                         let mut stroke =
                             PathBuilder::stroke(px((bw / peaks.len().max(1) as f32).max(1.)));
                         let amp = 0.225 / peak.max(0.1);
@@ -427,7 +451,7 @@ impl AppView {
                             stroke.move_to(pt(u, centre - 0.007 - a));
                             stroke.line_to(pt(u, centre + 0.007 + a));
                         }
-                        w.paint_path_builder(&mut stroke, rgb(color));
+                        w.paint_path_builder(&mut stroke, color);
                     }
                 })
                 .w_full()
@@ -436,7 +460,9 @@ impl AppView {
     }
     pub fn panel(&self, w: &mut Window, cx: &mut Context<Self>) -> Div {
         use CommandKey::*;
-        PanelType::for_design(DESIGN).prepare(cx);
+        let ty = PANEL.screen.typography;
+        ty.prepare(cx);
+        let title_size = ty.label.fit(cx, TITLE, 116.);
         let still = w.prefers_reduced_motion();
         let recording = self.player.as_ref().is_some_and(|p| p.recording());
         let mut top = row()
@@ -444,7 +470,7 @@ impl AppView {
             .px(px(6.))
             .gap(px(4.))
             .border_b_1()
-            .border_color(rgb(LINE))
+            .border_color(PANEL.line)
             .child(self.key(
                 0,
                 if self.player.is_some() {
@@ -465,10 +491,10 @@ impl AppView {
                     .h(px(25.))
                     .px(px(7.))
                     .w(px(165.))
-                    .bg(rgb(WELL))
-                    .child(number(format!("{ID:03}"), ACTIVE))
+                    .bg(PANEL.screen.well)
+                    .child(number(format!("{ID:03}"), PANEL.left))
                     .overflow_hidden()
-                    .child(label(TITLE, LIGHT)),
+                    .child(label(TITLE, PANEL.screen.ink).text_size(px(title_size))),
             )
             .child(self.key(1, "A", 28., self.slot == 0, Slot(0), cx))
             .child(self.key(2, "B", 28., self.slot == 1, Slot(1), cx))
@@ -554,7 +580,7 @@ impl AppView {
                 .min_w(px(0.))
                 .overflow_hidden()
                 .text_size(px(11.))
-                .text_color(rgb(QUIET))
+                .text_color(PANEL.quiet)
                 .child(TextElement::new(status).truncate()),
         );
         top = top
@@ -586,7 +612,7 @@ impl AppView {
             ));
         }
         top = top.child(self.key(8, "WAV", 46., false, Save(false), cx));
-        let style = WavetableStyle::for_design(DESIGN).unwrap();
+        let style = PANEL.screen;
         let slot = div().w(px(318.)).h(px(97.)).flex_shrink_0();
         let slot = match ROLE {
             "wave" => slot.child(
@@ -653,7 +679,7 @@ impl AppView {
             .h(px(103.))
             .px(px(6.))
             .border_t_1()
-            .border_color(rgb(LINE))
+            .border_color(PANEL.line)
             .justify_between()
             .child(slot);
         for i in 0..5 {
@@ -667,7 +693,7 @@ impl AppView {
             .px(px(6.))
             .gap(px(3.))
             .border_t_1()
-            .border_color(rgb(LINE));
+            .border_color(PANEL.line);
         if let Some(program) = self.extra.as_ref().filter(|f| f.programs() > 0) {
             bottom = bottom
                 .child(self.key(39, "◀", 24., false, Program(-1), cx))
@@ -675,7 +701,7 @@ impl AppView {
                     div()
                         .w(px(111.))
                         .overflow_hidden()
-                        .text_color(rgb(ACTIVE))
+                        .text_color(PANEL.accent)
                         .text_size(px(12.))
                         .child(TextElement::new(program.caption()).truncate()),
                 )
@@ -687,8 +713,8 @@ impl AppView {
             bottom = bottom.child(self.key(12, "Load", 37., self.source == 3, Open(false), cx));
         } else {
             bottom = bottom
-                .child(label(EDITOR.label(), QUIET).w(px(109.)))
-                .child(number("MIDI", QUIET).w(px(51.)));
+                .child(label(EDITOR.label(), PANEL.quiet).w(px(109.)))
+                .child(number("MIDI", PANEL.quiet).w(px(51.)));
         }
         bottom = bottom
             .child(self.key(29, "Live", 36., self.source == 4, Source(4), cx))
@@ -700,7 +726,7 @@ impl AppView {
                     .w(px(33.))
                     .flex()
                     .justify_center()
-                    .child(number(note_name(self.bank.key), LIGHT)),
+                    .child(number(note_name(self.bank.key), PANEL.accent)),
             )
             .child(self.key(14, "Oct ↑", 40., false, Octave(1), cx));
         let base = self.bank.key / 12 * 12;
@@ -720,13 +746,194 @@ impl AppView {
             .flex()
             .flex_col()
             .overflow_hidden()
-            .bg(rgb(FACE))
-            .text_color(rgb(PRINT))
-            .font_family("Chakra Petch")
+            .bg(PANEL.face)
+            .text_color(PANEL.print)
+            .font_family(PANEL.screen.typography.label.family)
             .whitespace_nowrap()
             .child(top)
             .child(self.editor.clone())
             .child(main)
             .child(bottom)
+    }
+}
+
+use gedk::audio_controls::panel_colors;
+use std::sync::LazyLock;
+static PANEL: LazyLock<Panel> = LazyLock::new(|| Panel::new(DESIGN));
+
+struct Panel {
+    screen: WavetableStyle,
+    face: Rgba,
+    print: Rgba,
+    quiet: Rgba,
+    accent: Rgba,
+    line: Rgba,
+    cap: Rgba,
+    rim: Rgba,
+    pointer: Rgba,
+    key: Rgba,
+    sharp: Rgba,
+    selected: Rgba,
+    selected_ink: Rgba,
+    key_ink: Rgba,
+    sharp_ink: Rgba,
+    disabled: Rgba,
+    key_radius: f32,
+    grid: Rgba,
+    bars: Rgba,
+    left: Rgba,
+    right: Rgba,
+    warning: Rgba,
+}
+
+fn mix(a: Rgba, b: Rgba, t: f32) -> Rgba {
+    let c = |x, y| x + (y - x) * t;
+    Rgba::new(c(a.r, b.r), c(a.g, b.g), c(a.b, b.b), 1.)
+}
+
+fn contrast(a: Rgba, b: Rgba) -> f32 {
+    let luminance = |color: Rgba| {
+        let linear = |x: f32| {
+            if x <= 0.04045 {
+                x / 12.92
+            } else {
+                ((x + 0.055) / 1.055).powf(2.4)
+            }
+        };
+        linear(color.r) * 0.2126 + linear(color.g) * 0.7152 + linear(color.b) * 0.0722 + 0.05
+    };
+    let ratio = luminance(a) / luminance(b);
+    ratio.max(ratio.recip())
+}
+
+// The front panel and its display can have opposite polarity. Keep the system
+// hue where it passes, adjusting only the affected foreground otherwise.
+fn ink(bg: Rgba, fg: Rgba, target: f32) -> Rgba {
+    let end = if contrast(bg, rgb(0)) > contrast(bg, rgb(0xffffff)) {
+        rgb(0)
+    } else {
+        rgb(0xffffff)
+    };
+    for i in 0..20 {
+        let value = mix(fg, end, i as f32 / 20.);
+        if contrast(bg, value) >= target {
+            return value;
+        }
+    }
+    end
+}
+
+impl Panel {
+    fn new(id: &str) -> Self {
+        let mut screen = WavetableStyle::for_design(id).expect("GEDK audio system");
+        let (face, print, accent) = panel_colors(id);
+        let face = rgb(face);
+        let print = ink(face, rgb(print), 4.6);
+        let accent = rgb(accent);
+        let selected = ink(face, accent, 3.1);
+        let key = mix(face, print, 0.09);
+        let sharp = mix(face, rgb(0x080809), 0.82);
+        let metal = matches!(
+            id,
+            "studio-heritage-v1"
+                | "west-coast-modular-v1"
+                | "broadcast-desk-v1"
+                | "mastering-rack-v1"
+        );
+        let cap = if metal {
+            rgb(0xbcb8ac)
+        } else {
+            mix(face, print, 0.15)
+        };
+        let line = mix(face, print, 0.25);
+        screen.ink = ink(screen.well, screen.ink, 4.6);
+        let left = ink(screen.well, screen.hot, 4.6);
+        let right = ink(screen.well, mix(screen.ink, screen.well, 0.25), 3.1);
+        Self {
+            screen,
+            face,
+            print,
+            line,
+            cap,
+            selected,
+            key,
+            sharp,
+            left,
+            right,
+            quiet: ink(face, mix(face, print, 0.7), 4.6),
+            accent: ink(face, accent, 4.6),
+            rim: if metal { rgb(0x252525) } else { line },
+            pointer: ink(cap, if metal { rgb(0) } else { print }, 4.6),
+            selected_ink: ink(selected, face, 4.6),
+            key_ink: ink(key, print, 4.6),
+            sharp_ink: ink(sharp, rgb(0xeeeeee), 4.6),
+            disabled: ink(key, mix(key, print, 0.59), 4.6),
+            key_radius: if id == "playroom-v1" {
+                10.
+            } else {
+                screen.radius
+            },
+            grid: mix(screen.well, screen.ink, 0.16),
+            bars: mix(screen.well, left, 0.34),
+            warning: ink(screen.well, rgb(0xe43329), 4.6),
+        }
+    }
+}
+
+#[test]
+fn panel_ink_contrast() {
+    let p = &*PANEL;
+    for (bg, fg) in [
+        (p.face, p.print),
+        (p.face, p.quiet),
+        (p.face, p.accent),
+        (p.key, p.key_ink),
+        (p.sharp, p.sharp_ink),
+        (p.selected, p.selected_ink),
+        (p.key, p.disabled),
+        (p.cap, p.pointer),
+        (p.screen.well, p.screen.ink),
+        (p.screen.well, p.left),
+        (p.screen.well, p.warning),
+    ] {
+        assert!(contrast(bg, fg) >= 4.5, "{DESIGN} {bg:?} {fg:?}");
+    }
+    assert!(contrast(p.face, p.selected) >= 3.);
+    assert!(contrast(p.screen.well, p.right) >= 3.);
+}
+
+#[test]
+fn panel_text_fits() {
+    use crate::device::{LABELS, TITLE};
+    let mut app = App::new();
+    let _ = app.load_bundled_fonts();
+    let ty = PANEL.screen.typography;
+    ty.prepare(&mut app);
+    let mut check = |font: gedk::audio_controls::typography::Face, text: &str, max: f32| {
+        let size = font.fit(&mut app, text, max);
+        let measured = app
+            .measure_text_with_features(text, Some(font.family), size, Some("tnum=1"))
+            .0;
+        assert!(
+            measured <= max,
+            "{DESIGN} {text} measures {measured} px on {max} px"
+        );
+    };
+    check(ty.label, TITLE, 116.);
+    for label in LABELS {
+        check(ty.label, &ty.legend(label), 74.);
+    }
+    for text in ["-79.9 dB", "100%", "GGD Metal"] {
+        check(ty.value, text, 74.);
+    }
+    for (text, width) in [
+        ("Oct ↓", 40.),
+        ("Load", 37.),
+        ("Pulse", 39.),
+        ("120 bpm", 55.),
+        ("A > B", 48.),
+        ("Unload", 55.),
+    ] {
+        check(ty.action, &ty.legend(text), width - 4.);
     }
 }

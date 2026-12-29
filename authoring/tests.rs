@@ -182,7 +182,24 @@ fn capture(folder: std::ffi::OsString) {
             r.frame([0., 0., 0., 1.]).unwrap();
         }
         let px = r.pixels();
-        assert!(px.chunks_exact(4).filter(|c| c[1] > 100).count() > 1800);
+        // Count visible boundaries across the face regardless of hue or polarity.
+        // Check each band separately so a missing editor or footer cannot pass.
+        assert_eq!(px.len(), 752 * 346 * 4);
+        for (start, end) in [(0, 35), (35, 204), (204, 307), (307, 346)] {
+            let edges = px[752 * 4 * start..752 * 4 * end]
+                .chunks_exact(752 * 4)
+                .map(|row| {
+                    row.windows(8)
+                        .step_by(4)
+                        .filter(|pair| (0..3).any(|c| pair[c].abs_diff(pair[c + 4]) > 24))
+                        .count()
+                })
+                .sum::<usize>();
+            assert!(
+                edges > 900,
+                "Atlas {id} {DESIGN} rows {start}..{end}: {edges} edges"
+            );
+        }
         let name = if state == 0 {
             format!("{id:03}.bgra")
         } else {
