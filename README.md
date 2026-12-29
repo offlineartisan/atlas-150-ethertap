@@ -1,10 +1,16 @@
 # atlas-150-ethertap
 
-Zero-audio VST3 that locks a Behringer X32 / Midas M32 mixer's internal delay tempo to DAW BPM over OSC
+**Tempo bridge** · Audition tempo delays and export mixer commands.
+
+![Atlas 150 Tempo bridge CLAP editor with Tempo, FX slot, Delay type and Return controls](docs/screenshot.png)
+
+[More in Delay and echo](https://github.com/offlineartisan/gedk-atlas#delay-and-echo) · [Browse all 150 plugins](https://github.com/offlineartisan/gedk-atlas)
 
 ## Background
 
 Built from [MysteriousWolf/ethertap](https://github.com/MysteriousWolf/ethertap) (Apache-2.0) as a real-time stereo CLAP plugin (Sampler / MIDI / Utility) with an embedded software-rendered Arcade Phosphor UI, ported to pure Rust DSP using [GEDK](https://github.com/offlineartisan/gedk).
+
+Upstream project description — Zero-audio VST3 that locks a Behringer X32 / Midas M32 mixer's internal delay tempo to DAW BPM over OSC
 
 ## Download (Linux & macOS CLAP)
 
