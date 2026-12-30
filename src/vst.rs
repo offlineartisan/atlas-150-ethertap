@@ -16,11 +16,11 @@ use vst3::{Class, ComPtr, ComRef, ComWrapper, Interface, uid};
 
 use crate::{COUNT, Engine, Info, N, info};
 
-const VENDOR_NAME: &str = "VST3 Atlas";
-const VENDOR_URL: &str = "";
+const VENDOR_NAME: &str = "Offline Artisan";
+const VENDOR_URL: &str = "https://offlineartisan.com/atlas/";
 const VENDOR_EMAIL: &str = "";
 const PLUGIN_VERSION: &str = env!("CARGO_PKG_VERSION");
-const SDK_VERSION: &str = "VST 3.7.12";
+const SDK_VERSION: &str = "VST 3.8.0";
 const AUDIO_MODULE_CATEGORY: &str = "Audio Module Class";
 const SUBCAT_INSTRUMENT: &str = "Instrument|Synth";
 const SUBCAT_FX: &str = "Fx";
@@ -1825,7 +1825,21 @@ impl IMidiMappingTrait for AtlasPlugin {
     }
 }
 
-struct AtlasFactory;
+// Zero exposes the complete suite. A standalone module must refuse to
+// create a device that it did not advertise, even if the caller knows its ID.
+const VST_DEVICE: usize = 150;
+
+struct AtlasFactory(usize);
+
+impl AtlasFactory {
+    fn device(&self, index: int32) -> Option<usize> {
+        match self.0 {
+            0 if (0..COUNT as int32).contains(&index) => Some(index as usize + 1),
+            id if index == 0 && id <= COUNT => Some(id),
+            _ => None,
+        }
+    }
+}
 
 impl Class for AtlasFactory {
     type Interfaces = (IPluginFactory3,);
@@ -1845,14 +1859,14 @@ impl IPluginFactoryTrait for AtlasFactory {
     }
 
     unsafe fn countClasses(&self) -> int32 {
-        COUNT as int32
+        if self.0 == 0 { COUNT as int32 } else { 1 }
     }
 
     unsafe fn getClassInfo(&self, index: int32, info_out: *mut PClassInfo) -> tresult {
-        if info_out.is_null() || index < 0 || (index as usize) >= COUNT {
+        if info_out.is_null() {
             return kInvalidArgument;
         }
-        let id = (index as usize) + 1;
+        let Some(id) = self.device(index) else { return kInvalidArgument; };
         let dev = info(id);
         let info_out = unsafe { &mut *info_out };
         info_out.cid = class_id(id);
@@ -1878,6 +1892,7 @@ impl IPluginFactoryTrait for AtlasFactory {
             return kInvalidArgument;
         };
 
+        if self.0 != 0 && id != self.0 { return kNoInterface; }
         let instance = ComWrapper::new(AtlasPlugin::new(id))
             .to_com_ptr::<FUnknown>()
             .unwrap();
@@ -1888,10 +1903,10 @@ impl IPluginFactoryTrait for AtlasFactory {
 
 impl IPluginFactory2Trait for AtlasFactory {
     unsafe fn getClassInfo2(&self, index: int32, info_out: *mut PClassInfo2) -> tresult {
-        if info_out.is_null() || index < 0 || (index as usize) >= COUNT {
+        if info_out.is_null() {
             return kInvalidArgument;
         }
-        let id = (index as usize) + 1;
+        let Some(id) = self.device(index) else { return kInvalidArgument; };
         let dev = info(id);
         let subcat = if dev.instrument {
             SUBCAT_INSTRUMENT
@@ -1914,10 +1929,10 @@ impl IPluginFactory2Trait for AtlasFactory {
 
 impl IPluginFactory3Trait for AtlasFactory {
     unsafe fn getClassInfoUnicode(&self, index: int32, info_out: *mut PClassInfoW) -> tresult {
-        if info_out.is_null() || index < 0 || (index as usize) >= COUNT {
+        if info_out.is_null() {
             return kInvalidArgument;
         }
-        let id = (index as usize) + 1;
+        let Some(id) = self.device(index) else { return kInvalidArgument; };
         let dev = info(id);
         let subcat = if dev.instrument {
             SUBCAT_INSTRUMENT
@@ -1956,13 +1971,13 @@ pub extern "system" fn ModuleExit() -> bool {
 
 #[cfg(target_os = "macos")]
 #[unsafe(no_mangle)]
-pub extern "system" fn BundleEntry(_bundle_ref: *mut c_void) -> bool {
+pub extern "system" fn bundleEntry(_bundle_ref: *mut c_void) -> bool {
     true
 }
 
 #[cfg(target_os = "macos")]
 #[unsafe(no_mangle)]
-pub extern "system" fn BundleExit() -> bool {
+pub extern "system" fn bundleExit() -> bool {
     true
 }
 
@@ -1980,7 +1995,12 @@ pub extern "system" fn ExitDll() -> bool {
 
 #[unsafe(no_mangle)]
 pub extern "system" fn GetPluginFactory() -> *mut IPluginFactory {
-    ComWrapper::new(AtlasFactory)
+    factory_for(VST_DEVICE)
+}
+
+pub fn factory_for(device: usize) -> *mut IPluginFactory {
+    if device > COUNT { return ptr::null_mut(); }
+    ComWrapper::new(AtlasFactory(device))
         .to_com_ptr::<IPluginFactory>()
         .unwrap()
         .into_raw()

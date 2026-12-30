@@ -1,4 +1,4 @@
-//! One DSP implementation for Workbench and the multi-class Linux VST3.
+//! One DSP implementation for Workbench, CLAP and VST3.
 #[path = "../authoring/common.rs"]
 pub mod common;
 #[path = "../authoring/console.rs"]
@@ -64,7 +64,10 @@ pub mod assets;
 mod clip_io;
 #[cfg(any(feature = "vst3", feature = "clap"))]
 mod editor;
+#[cfg(all(target_os = "macos", any(feature = "vst3", feature = "clap")))]
+mod cocoa;
 #[cfg(feature = "vst3")]
+#[cfg_attr(target_os = "macos", path = "embed_macos.rs")]
 mod embed;
 #[cfg(any(feature = "vst3", feature = "clap"))]
 mod face;

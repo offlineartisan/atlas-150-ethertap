@@ -1,6 +1,6 @@
 [package]
 name = "atlas-150-ethertap"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2024"
 license = "MIT"
 description = "Zero-audio VST3 that locks a Behringer X32 / Midas M32 mixer's internal delay tempo to DAW BPM over OSC"
@@ -14,12 +14,18 @@ crate-type = ["cdylib", "rlib"]
 default = ["clap"]
 clap = ["gedk/bundled-fonts", "gedk/renderer-software"]
 
+vst3 = ["dep:vst3", "gedk/bundled-fonts", "gedk/renderer-software"]
+
 [dependencies]
+vst3 = { version = "0.3.0", optional = true }
 gedk-fx-audio = { git = "https://github.com/offlineartisan/gedk.git", package = "gedk-fx-audio" }
 gedk = { git = "https://github.com/offlineartisan/gedk.git", package = "gedk", default-features = false }
 
 [target.'cfg(target_os = "linux")'.dependencies]
 x11rb = "0.13.2"
+
+[dev-dependencies]
+libloading = "0.8"
 
 [profile.release]
 debug = false
